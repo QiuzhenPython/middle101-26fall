@@ -16,6 +16,8 @@ project:
       title: 第 06 讲 · 数据结构基础
     - file: book/lecture-07.ipynb
       title: 第 07 讲 · 列表进阶
+    - file: book/lecture-08.ipynb
+      title: 第 08 讲 · 文件操作
 site:
   template: book-theme
   options:
