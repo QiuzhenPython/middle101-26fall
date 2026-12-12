@@ -1,0 +1,250 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f6ef;
+  --panel: #fffdf8;
+  --ink: #132e29;
+  --muted: #536660;
+  --border: #d8ded3;
+  --teal: #103c35;
+  --teal-hover: #1f5148;
+  --accent: #9c491e;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: .75rem;
+  left: .75rem;
+  padding: .5rem .85rem;
+  transform: translateY(-180%);
+  color: white;
+  background: var(--teal);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.container {
+  width: min(100% - 3.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-decoration: none;
+}
+
+.term {
+  font-size: .875rem;
+  color: var(--muted);
+}
+
+.intro {
+  padding-block: clamp(2.5rem, 6vw, 4.75rem) 1.85rem;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(2rem, 5.8vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .025em;
+}
+
+.intro p {
+  margin: .65rem 0 0;
+  color: var(--muted);
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4.5vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: .7rem;
+  background: var(--panel);
+}
+
+.lesson-number {
+  margin: 0 0 .65rem;
+  color: var(--accent);
+  font-size: .925rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.lesson h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.65vw, 2.75rem);
+  line-height: 1.25;
+  letter-spacing: .015em;
+  text-wrap: balance;
+}
+
+.lesson-summary {
+  margin: 1rem 0 1.35rem;
+  color: var(--muted);
+  max-width: 30ch;
+}
+
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.8rem;
+  padding: .55rem 1rem;
+  border: 1px solid var(--teal);
+  border-radius: .3rem;
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button-primary {
+  color: white;
+  background: var(--teal);
+}
+
+.button-primary:hover {
+  background: var(--teal-hover);
+}
+
+.button-secondary {
+  color: var(--teal);
+  background: transparent;
+}
+
+.button-secondary:hover {
+  background: #edf5ef;
+}
+
+.lesson-detail {
+  margin: .7rem 0 0;
+  font-size: .825rem;
+  color: var(--muted);
+}
+
+.slide-cover {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(9, 43, 41, .22);
+  border-radius: .4rem;
+  background: var(--teal);
+  box-shadow: 0 .75rem 1.8rem rgba(9, 43, 41, .12);
+}
+
+.slide-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contents {
+  margin-block: 2.65rem 3.5rem;
+}
+
+.contents h2 {
+  margin: 0 0 .85rem;
+  font-size: 1.2rem;
+}
+
+.contents ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.contents li {
+  border-top: 1px solid var(--border);
+}
+
+.contents li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .65rem;
+  padding-block: .7rem;
+  font-weight: 620;
+  text-decoration: none;
+}
+
+.contents li a:hover {
+  color: var(--teal-hover);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.page-number {
+  flex: none;
+  font-size: .8rem;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 47rem) {
+  .container {
+    width: calc(100% - 2rem);
+  }
+
+  .lesson {
+    grid-template-columns: 1fr;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+}
+
+@media (max-width: 32rem) {
+  .contents ul {
+    grid-template-columns: 1fr;
+  }
+}
