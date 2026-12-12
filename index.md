@@ -7,3 +7,4 @@
 - [第 03 讲 · 输入输出与常见报错](book/lecture-03.ipynb)
 - [第 04 讲 · 控制结构](book/lecture-04.ipynb)
 - [第 05 讲 · 布尔逻辑与迭代模式](book/lecture-05.ipynb)
+- [第 06 讲 · 数据结构基础](book/lecture-06.ipynb)

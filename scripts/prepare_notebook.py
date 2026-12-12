@@ -15,8 +15,13 @@ LECTURES = {
     "lecture-03": "第 03 讲 · 输入输出与常见报错",
     "lecture-04": "第 04 讲 · 控制结构",
     "lecture-05": "第 05 讲 · 布尔逻辑与迭代模式",
+    "lecture-06": "第 06 讲 · 数据结构基础",
 }
-ANCHOR = re.compile(r'(?:<a id="[a-z][\w-]*"></a>)*<a id="(?P<name>[a-z][\w-]*)"></a><a id="(?P<number>/\d+)"></a>')
+ANCHOR = re.compile(
+    r"""(?:<a id=(?:"[a-z][\w-]*"|'[a-z][\w-]*')></a>)*"""
+    r"""<a id=(?P<name_quote>["'])(?P<name>[a-z][\w-]*)(?P=name_quote)></a>"""
+    r"""<a id=(?P<number_quote>["'])(?P<number>/\d+)(?P=number_quote)></a>"""
+)
 IMAGE_TYPES = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif"}
 
 
