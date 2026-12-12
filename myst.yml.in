@@ -14,6 +14,8 @@ project:
       title: 第 05 讲 · 布尔逻辑与迭代模式
     - file: book/lecture-06.ipynb
       title: 第 06 讲 · 数据结构基础
+    - file: book/lecture-07.ipynb
+      title: 第 07 讲 · 列表进阶
 site:
   template: book-theme
   options:

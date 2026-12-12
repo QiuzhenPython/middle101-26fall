@@ -16,6 +16,7 @@ LECTURES = {
     "lecture-04": "第 04 讲 · 控制结构",
     "lecture-05": "第 05 讲 · 布尔逻辑与迭代模式",
     "lecture-06": "第 06 讲 · 数据结构基础",
+    "lecture-07": "第 07 讲 · 列表进阶",
 }
 ANCHOR = re.compile(
     r"""(?:<a id=(?:"[a-z][\w-]*"|'[a-z][\w-]*')></a>)*"""
