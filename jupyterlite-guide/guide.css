@@ -1,0 +1,142 @@
+.lite-guide {
+  max-width: 51rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem) 3rem;
+}
+
+.lite-guide a {
+  color: var(--teal);
+  text-underline-offset: .2em;
+}
+
+.lite-guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  margin-bottom: .65rem;
+  font-size: .9rem;
+}
+
+.lite-guide-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .45rem 1rem;
+}
+
+.lite-guide h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.25;
+}
+
+.lite-guide-try {
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.lite-guide-intro {
+  margin: .65rem 0 .9rem;
+  color: var(--muted);
+}
+
+.lite-guide-storage {
+  margin: 0 0 1.2rem;
+  padding: .8rem 1rem;
+  border-inline-start: 4px solid var(--teal-hover);
+  background: #e7f0e8;
+}
+
+.lite-guide-storage strong {
+  display: block;
+  font-size: 1.06rem;
+}
+
+.lite-guide-panel {
+  padding: clamp(.95rem, 2vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  background: var(--panel);
+}
+
+.lite-guide-panel h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.lite-guide-panel h3 {
+  margin: 1.15rem 0 .4rem;
+  font-size: 1.05rem;
+}
+
+.lite-guide-original {
+  margin: .45rem 0 0;
+  color: var(--muted);
+}
+
+.lite-guide-panel ol {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+
+.lite-guide-panel li { padding-inline-start: .18rem; }
+.lite-guide-panel li + li { margin-top: .72rem; }
+.lite-guide-panel li::marker { color: var(--accent); font-weight: 700; }
+.lite-guide-panel li p { margin: .1rem 0 0; color: var(--muted); }
+
+.lite-guide-panel code {
+  padding: .06em .25em;
+  border-radius: .2rem;
+  background: #e9efe7;
+  color: var(--teal);
+  font: .9em ui-monospace, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.lite-guide-figure { margin: 1rem 0 0; }
+
+.lite-guide-figure img {
+  display: block;
+  width: min(100%, 14.5rem);
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: .25rem;
+}
+
+.lite-guide-figure figcaption,
+.lite-guide-note {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.lite-guide-note {
+  margin-top: .85rem;
+  padding: .55rem .7rem;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--paper);
+}
+
+.lite-guide-publisher {
+  margin-top: 1.2rem;
+  border-block: 1px solid var(--border);
+}
+
+.lite-guide-publisher summary {
+  padding: .75rem 0;
+  color: var(--teal);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lite-guide-publisher summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.lite-guide-publisher .lite-guide-panel {
+  margin-bottom: .75rem;
+  font-size: .92rem;
+}

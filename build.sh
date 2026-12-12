@@ -12,6 +12,6 @@ python scripts/localize_book_styles.py
 jupyter lite build --contents _build/lite-content --output-dir _build/html/lite
 python scripts/configure_lite_kernel.py
 
-# Publish the original course homepage and its existing Lecture 01 files.
+# Publish the static course homepage, guide, and Lecture 01 files.
 cp index.html style.css .nojekyll _build/html/
-cp -R lectures _build/html/
+cp -R jupyterlite-guide lectures _build/html/
