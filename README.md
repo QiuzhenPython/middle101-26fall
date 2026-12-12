@@ -1,8 +1,19 @@
 # 101 怀柔示范班 · 2026 年秋季
 
-《计算机编程基础》课程主页，由 GitHub Pages 从 `main` 分支根目录发布。
+《计算机编程基础》课程网站由 GitHub Actions 构建并发布到 GitHub Pages。
 
 - `index.html` 和 `style.css` 是课程主页。
-- `lectures/` 保存课件、PDF 预览和封面图。
+- `lectures/` 保存第 01 讲的 PPTX、PDF 和封面图。
+- `source/` 保存用于发布的 Notebook。构建时会生成左侧目录、在线运行和放映入口。
+- `assets/lecture.css` 是 RISE Lite 共用的放映样式。
 
-本地预览可运行 `python3 -m http.server 8000`。新增课件时，将文件放入 `lectures/` 并在主页添加入口。
+本地构建使用 Python 3.13 和 Node.js 24。
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/install_rise_lite.py
+.venv/bin/python scripts/fetch_pyodide.py
+bash build.sh
+python3 -m http.server --directory _build/html 8000
+```

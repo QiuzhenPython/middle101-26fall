@@ -1,0 +1,15 @@
+version: 1
+project:
+  title: 101 怀柔示范班 · 计算机编程基础
+  toc:
+    - file: index.md
+      title: 课程首页
+    - file: book/lecture-02.ipynb
+      title: 第 02 讲 · Python 初体验与变量、数据类型
+site:
+  template: book-theme
+  options:
+    hide_outline: true
+    favicon: assets/favicon.png
+    logo: assets/favicon.png
+    logo_text: 101 怀柔示范班

@@ -1,0 +1,10 @@
+.cache/
+.venv
+_build/
+book/
+myst.yml
+static/pyodide/
+.jupyterlite.doit.db*
+jupyter_lite_config.json
+__pycache__/
+.DS_Store
