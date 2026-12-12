@@ -6,6 +6,8 @@ project:
       title: 课程首页
     - file: book/lecture-02.ipynb
       title: 第 02 讲 · Python 初体验与变量、数据类型
+    - file: book/lecture-03.ipynb
+      title: 第 03 讲 · 输入输出与常见报错
 site:
   template: book-theme
   options:

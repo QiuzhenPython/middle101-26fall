@@ -4,3 +4,4 @@
 
 - [第 01 讲 · Python 简介与开发环境搭建](lectures/lecture-01.pdf)
 - [第 02 讲 · Python 初体验与变量、数据类型](book/lecture-02.ipynb)
+- [第 03 讲 · 输入输出与常见报错](book/lecture-03.ipynb)
