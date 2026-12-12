@@ -14,6 +14,7 @@ LECTURES = {
     "lecture-02": "第 02 讲 · Python 初体验与变量、数据类型",
     "lecture-03": "第 03 讲 · 输入输出与常见报错",
     "lecture-04": "第 04 讲 · 控制结构",
+    "lecture-05": "第 05 讲 · 布尔逻辑与迭代模式",
 }
 ANCHOR = re.compile(r'(?:<a id="[a-z][\w-]*"></a>)*<a id="(?P<name>[a-z][\w-]*)"></a><a id="(?P<number>/\d+)"></a>')
 IMAGE_TYPES = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif"}

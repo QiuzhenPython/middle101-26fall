@@ -6,3 +6,4 @@
 - [第 02 讲 · Python 初体验与变量、数据类型](book/lecture-02.ipynb)
 - [第 03 讲 · 输入输出与常见报错](book/lecture-03.ipynb)
 - [第 04 讲 · 控制结构](book/lecture-04.ipynb)
+- [第 05 讲 · 布尔逻辑与迭代模式](book/lecture-05.ipynb)
