@@ -188,23 +188,18 @@ a:focus-visible {
   height: auto;
 }
 
-.lesson-grid {
+.lesson-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .75rem;
   margin-block: .75rem 2rem;
 }
 
 .lesson-notebook {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem 1.25rem;
   padding: .9rem 1.05rem;
-}
-
-.lesson-notebook .lesson-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
 }
 
 .lesson-notebook h2 {
@@ -213,12 +208,12 @@ a:focus-visible {
 
 .lesson-notebook .lesson-summary {
   max-width: none;
-  margin: .4rem 0 .7rem;
+  margin: .4rem 0 0;
   font-size: .9375rem;
 }
 
 .lesson-notebook .lesson-actions {
-  margin-top: auto;
+  justify-content: flex-end;
   gap: .4rem;
 }
 
@@ -245,12 +240,17 @@ a:focus-visible {
     width: calc(100% - 2rem);
   }
 
-  .lesson-featured,
-  .lesson-grid {
+  .lesson-featured {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .slide-cover {
     justify-self: start;
+  }
+}
+
+@media (max-width: 43rem) {
+  .lesson-notebook {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
