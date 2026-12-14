@@ -3,68 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142942">
+  <meta name="theme-color" content="#f8f6ef">
   <title>JupyterLite 运行说明 · 计算机编程基础 · 101 怀柔示范班</title>
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="../style.css?v=b9d5031dda9f">
+  <link rel="stylesheet" href="guide.css?v=lecture02-1">
 </head>
 <body>
-  <main class="wrap lite-guide">
-    <a class="lite-guide-back" href="../#course"><span aria-hidden="true">←</span> 返回课程首页</a>
-    <div class="lite-guide-heading">
-      <h1>JupyterLite 运行说明</h1>
-      <a class="lite-guide-try" href="../lite/lab/index.html?path=lecture-02.ipynb">打开 Lecture 2 试一试 <span aria-hidden="true">→</span></a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../#course">← 返回课程首页</a>
+      <span class="term">101 怀柔示范班</span>
     </div>
-    <p class="lite-guide-intro">你可以直接在浏览器里编写、编辑和运行 Python 代码，也可以保存 Notebook。</p>
-    <p class="lite-guide-storage">
-      <strong>保存的修改只存在你当前的浏览器里。</strong>
-      你的修改仅写入自己的副本，课程网站上的发布版和其他人的 Notebook 各自独立。
-    </p>
-
-    <section class="lite-guide-panel" aria-labelledby="lite-guide-use">
-      <h2 id="lite-guide-use">如何查看原发布版</h2>
-      <p class="lite-guide-original">原发布版是课程网站当前发布的版本。如果这个浏览器已经保存了同名副本，刷新页面后仍会优先打开你自己的副本。</p>
-
-      <h3>方法一 · 在另一个浏览器查看</h3>
-      <ol>
-        <li>复制该讲「JupyterLite」按钮的链接，也可以直接复制 JupyterLite 地址栏中的网址。</li>
-        <li>用另一个浏览器打开同一链接。例如平时用 Chrome，就用 Safari 或 Edge 打开。只要那个浏览器里没有保存过同名副本，就会打开网站当前的发布版。原浏览器里的练习可以继续保留。</li>
-      </ol>
-
-      <h3>方法二 · 在当前浏览器恢复</h3>
-      <ol>
-        <li><strong>先备份自己的练习。</strong> 在 JupyterLite 左侧文件列表找到该 Notebook，例如 <code>lecture-02.ipynb</code>，右键选择 <span lang="en">Download</span>，保存到电脑。</li>
-        <li><strong>关闭该 Notebook 标签页。</strong> 点击 Notebook 标签页上的 ×，保留 JupyterLite 网页。</li>
-        <li><strong>删除浏览器里的副本。</strong> 在左侧文件列表右键同一个文件，选 <span lang="en">Delete</span> 并确认。</li>
-        <li><strong>重新打开讲义。</strong> 等文件列表刷新后，再从课程首页点击这讲的「JupyterLite」按钮。页面会加载网站当前发布的版本。</li>
-      </ol>
-      <figure class="lite-guide-figure">
-        <img src="jupyterlite-file-menu.png" width="464" height="250" alt="在 JupyterLite 左侧文件列表中右键 Notebook 后，菜单里的 Delete 和 Download 选项" loading="lazy">
-        <figcaption>右键 Notebook 文件，先用 Download 备份，再用 Delete 删除浏览器里的副本。</figcaption>
-      </figure>
-    </section>
-
-    <details class="lite-guide-publisher">
-      <summary>发布者 · 更新课程网站</summary>
-      <div class="lite-guide-panel">
-        <ol>
-          <li>
-            <strong>下载改好的 Notebook</strong>
-            <p>在 JupyterLite 保存修改，再右键文件选 <span lang="en">Download</span>。以 Lecture 2 为例，下载的文件应名为 <code>lecture-02.ipynb</code>。</p>
-          </li>
-          <li>
-            <strong>替换仓库中的源文件</strong>
-            <p>进入 <a href="https://github.com/QiuzhenPython/middle101-26fall/tree/main/source">课程仓库的 <code>source</code> 目录</a>，选 <span lang="en">Add file</span> → <span lang="en">Upload files</span>，上传同名文件并提交到 <code>main</code>。这一步需要课程仓库的写入权限。</p>
-          </li>
-          <li>
-            <strong>确认自动部署成功</strong>
-            <p>在 <a href="https://github.com/QiuzhenPython/middle101-26fall/actions">GitHub Actions</a> 等待 <span lang="en">Publish course to GitHub Pages</span> 显示绿色勾号。用另一个浏览器打开原来的课程链接，核对新版后即可把同一链接发给学生。</p>
-          </li>
-        </ol>
-        <p class="lite-guide-note"><strong>更新后仍显示旧内容？</strong> 已保存同名副本的同学会优先看到自己的版本，可以按「如何查看原发布版」的步骤打开新版。</p>
-        <p class="lite-guide-note">讲义若有配图或配套数据，请把修改同步到仓库里的源 Notebook，并在发布后检查图片和文件是否都能正常使用。</p>
+  </header>
+  <main class="container">
+    <div class="guide-heading">
+      <div>
+        <h1>JupyterLite 运行说明</h1>
+        <p>跟着第 02 讲练习，在浏览器里运行 Python、保存代码和整理讲义。</p>
       </div>
-    </details>
+      <a class="button button-primary" href="../lite/lab/index.html?path=lecture-02.ipynb" target="_blank" rel="noopener">打开第 02 讲 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="guide-layout">
+      <nav aria-label="说明目录">
+        <a href="#run"><span>01</span> 运行代码</a>
+        <a href="#backup-exercise"><span>02</span> 保存与备份</a>
+        <a href="#notebook-updates"><span>03</span> 查看新版</a>
+        <a href="#delete-old-notebook"><span>04</span> 删除旧练习</a>
+      </nav>
+      <div class="guide-body">
+        <section id="run">
+          <h2><span>01</span> 运行第一段代码</h2>
+          <p>在<a href="../#lecture-02">课程首页的第 02 讲</a>点击「JupyterLite」，或用上方按钮打开 <code>lecture-02.ipynb</code>。第一次打开时，请等下方状态栏显示 <strong>Idle</strong>（就绪）。</p>
+          <div class="pair">
+            <div>
+              <h3>运行一个代码单元</h3>
+              <p>点击第一段代码，按 <kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>Enter</kbd>。下方会显示 <code>Hello, Python!</code>，光标移到下一格。</p>
+            </div>
+            <a class="screenshot" href="images/run.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 第 02 讲的第一段代码及其输出 Hello, Python!"><img src="images/run.png" width="790" height="138" alt="第 02 讲的第一段代码及其输出 Hello, Python!"></a>
+          </div>
+          <p class="tip">只看讲义可以选「阅读讲义」。选「幻灯片放映」后，用方向键翻页，按 <kbd>Esc</kbd> 返回 Notebook。下文中的截图都可以点开放大。</p>
+        </section>
+
+        <section id="backup-exercise">
+          <h2><span>02</span> 保存练习，下载备份</h2>
+          <p><strong>保存的练习只在这台设备的当前浏览器里。</strong>老师的原稿和同学的文件不会改变。换电脑、换浏览器或清除站点数据前，请先下载备份。</p>
+          <div class="pair">
+            <div>
+              <h3>在原来的浏览器继续练习</h3>
+              <p>点工具栏的保存图标，或选 <strong>File → Save Notebook</strong>。下次用同一浏览器打开第 02 讲，就能接着做。找不到文件时，点左侧漏斗图标，输入 <code>lecture-02</code> 筛选。</p>
+            </div>
+            <a class="screenshot" href="images/single.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 左侧文件列表筛选出 lecture-02.ipynb"><img src="images/single.png" width="796" height="340" alt="左侧文件列表筛选出 lecture-02.ipynb"></a>
+          </div>
+          <div class="pair">
+            <div>
+              <h3>把练习下载到电脑</h3>
+              <p>保存后，在左侧右键点击文件，选 <strong>Download</strong>（下载）。在电脑的下载目录里确认已有 <code>.ipynb</code> 文件。</p>
+            </div>
+            <a class="screenshot" href="images/download.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 右键菜单中的 Download 选项"><img src="images/download.png" width="642" height="148" alt="右键菜单中的 Download 选项"></a>
+          </div>
+        </section>
+
+        <section id="notebook-updates">
+          <h2 id="lite-guide-use"><span>03</span> 查看老师的新版，保留自己的练习</h2>
+          <p>老师更新第 02 讲后，课程链接和文件名仍然是原来的。如果你保存过同名文件，浏览器会优先打开你的副本，刷新后也可能看到旧内容。没有保存过副本时，重新打开就能看到新版。</p>
+          <p class="tip"><strong>只想看新版？</strong>在课程首页复制第 02 讲的「JupyterLite」链接，用另一个没保存过这讲的浏览器打开。原来的练习会保留。</p>
+          <h3>想在同一个浏览器里保留两份？</h3>
+          <div class="pair">
+            <ol>
+              <li>先<a href="#backup-exercise">保存并下载备份</a>。点击讲义标签上的 × 关闭这份讲义，保留 JupyterLite 网页。</li>
+              <li>在左侧右键点击 <code>lecture-02.ipynb</code>，选择 <strong>Rename</strong>（重命名）。</li>
+              <li>把练习改名为 <code>lecture-02-notes.ipynb</code>，按回车。若已有同名文件，换一个新名字，保留 <code>.ipynb</code> 后缀。</li>
+              <li>从课程首页重新打开第 02 讲。旧练习里的笔记需要自己复制到新版。</li>
+            </ol>
+            <a class="screenshot" href="images/rename.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 右键菜单中的 Rename 用来给练习改名"><img src="images/rename.png" width="642" height="112" alt="右键菜单中的 Rename 用来给练习改名"></a>
+          </div>
+          <fieldset>
+            <legend>对照左侧文件列表</legend>
+            <input type="radio" name="stage" id="before">
+            <label for="before">改名前</label>
+            <input type="radio" name="stage" id="after" checked>
+            <label for="after">改名并重新打开后</label>
+            <figure class="pair before">
+              <figcaption>浏览器里只有 <code>lecture-02.ipynb</code>。如果保存过练习，这个文件里就是你上次保存的内容。</figcaption>
+              <a class="screenshot" href="images/single.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 改名前只有 lecture-02.ipynb"><img src="images/single.png" width="796" height="340" alt="改名前只有 lecture-02.ipynb"></a>
+            </figure>
+            <figure class="pair after">
+              <figcaption><strong>两份文件可以分别打开。</strong><br><code>lecture-02-notes.ipynb</code> 是改名保留的练习。双击它可以继续编辑。<br><code>lecture-02.ipynb</code> 是重新从课程网站打开的讲义。</figcaption>
+              <a class="screenshot" href="images/both.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 改名后列表里同时有 lecture-02-notes.ipynb 和 lecture-02.ipynb"><img src="images/both.png" width="796" height="388" alt="改名后列表里同时有 lecture-02-notes.ipynb 和 lecture-02.ipynb"></a>
+            </figure>
+          </fieldset>
+        </section>
+
+        <section id="delete-old-notebook">
+          <h2><span>04</span> 删除不再需要的旧练习</h2>
+          <p>下面只删除上一节改名保存的练习，保留 <code>lecture-02.ipynb</code>。如果你只想看新版，按<a href="#notebook-updates">上面的步骤</a>操作即可，无需删除文件。</p>
+          <p class="warning"><strong>删除后不能撤销。</strong>先<a href="#backup-exercise">下载备份</a>，确认文件已保存在电脑上。请勿点击 <strong>Clear Browser Data</strong>，以免清掉其他练习。</p>
+          <ol class="delete-steps">
+            <li class="pair">
+              <div><h3>选中旧练习</h3><p>双击文件检查内容，保存并关闭它的标签页。回到左侧，只选中 <code>lecture-02-notes.ipynb</code>。蓝色表示选中，文件的排列顺序可能不同。</p></div>
+              <a class="screenshot" href="images/selected.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 选中要删除的 lecture-02-notes.ipynb，保留 lecture-02.ipynb"><img src="images/selected.png" width="796" height="388" alt="选中要删除的 lecture-02-notes.ipynb，保留 lecture-02.ipynb"></a>
+            </li>
+            <li class="pair">
+              <div><h3>右键选择 Delete</h3><p>右键点击选中的文件，选 <strong>Delete</strong>（删除）。不要选文件夹或其他讲义。</p></div>
+              <a class="screenshot" href="images/delete-menu.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 右键菜单中 Rename 下方的 Delete 选项"><img src="images/delete-menu.png" width="642" height="148" alt="右键菜单中 Rename 下方的 Delete 选项"></a>
+            </li>
+            <li class="pair">
+              <div><h3>再核对一次文件名</h3><p>确认弹窗里是要删除的练习，点红色的 <strong>Delete</strong>。选错了或不确定，就点 <strong>Cancel</strong>（取消）。</p></div>
+              <a class="screenshot" href="images/delete-confirm.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 确认窗口显示 lecture-02-notes.ipynb 和 Cancel、Delete 按钮"><img src="images/delete-confirm.png" width="948" height="300" alt="确认窗口显示 lecture-02-notes.ipynb 和 Cancel、Delete 按钮"></a>
+            </li>
+            <li class="pair">
+              <div><h3>检查保留下来的讲义</h3><p>图中只剩 <code>lecture-02.ipynb</code>。删除的是浏览器里的旧练习，下载到电脑的备份仍然保留。</p></div>
+              <a class="screenshot" href="images/remaining.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 删除旧练习后仍保留 lecture-02.ipynb"><img src="images/remaining.png" width="796" height="340" alt="删除旧练习后仍保留 lecture-02.ipynb"></a>
+            </li>
+          </ol>
+        </section>
+
+        <details>
+          <summary>教师专用 · 更新课程网站</summary>
+          <ol>
+            <li>保存并下载修订后的讲义。第 02 讲的发布文件名为 <code>lecture-02.ipynb</code>。同时核对配图和数据文件。</li>
+            <li>使用有写入权限的账号进入<a href="https://github.com/QiuzhenPython/middle101-26fall/tree/main/source">本课程仓库的 source 目录</a>，通过 <span lang="en">Add file → Upload files</span> 上传同名文件并提交到 <code>main</code>。</li>
+            <li>在 <a href="https://github.com/QiuzhenPython/middle101-26fall/actions">GitHub Actions</a> 确认部署成功。用没有保存过同名副本的浏览器检查阅读、运行和放映入口。</li>
+          </ol>
+        </details>
+      </div>
+    </div>
   </main>
 </body>
 </html>
