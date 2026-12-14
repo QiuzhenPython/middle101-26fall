@@ -1,5 +1,12 @@
 {
   "uploadUrl": "",
-  "homework": [],
+  "homework": [
+    {
+      "id": "hw-06",
+      "title": "第 06 次作业",
+      "description": "完成后请通过本次作业的收件箱提交 .ipynb 文件。题目下载链接待发布。",
+      "uploadUrl": "https://send2me.cn/SPWmtxIS/RMSetTKb5VWeNA"
+    }
+  ],
   "exams": []
 }

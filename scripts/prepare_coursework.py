@@ -27,7 +27,8 @@ def validate_url(url, label, *, nutstore=False):
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         fail(f"{label} must be a complete HTTPS URL without credentials.")
     if nutstore and not (
-        parsed.hostname == "jianguoyun.com" or parsed.hostname.endswith(".jianguoyun.com")
+        parsed.hostname in {"jianguoyun.com", "send2me.cn"}
+        or parsed.hostname.endswith(".jianguoyun.com")
     ):
         fail(f"{label} must link to a Jianguoyun collection page.")
 
