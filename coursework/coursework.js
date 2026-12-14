@@ -81,7 +81,7 @@ function showUploads(list, catalog) {
     return;
   }
   list.replaceChildren(...entries.map((entry) => {
-    const card = releaseCard({ title: entry.title });
+    const card = releaseCard(entry);
     card.id = entry.id;
     actionsFor(card).append(button("打开坚果云收件箱", entry.uploadUrl, true));
     return card;
