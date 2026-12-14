@@ -1,0 +1,84 @@
+.coursework {
+  padding-block: clamp(1.75rem, 5vw, 3rem) 3rem;
+}
+
+.coursework-heading {
+  margin-bottom: 1.65rem;
+}
+
+.coursework-heading h1 {
+  margin: 0 0 .85rem;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.coursework-heading p {
+  max-width: 42rem;
+  margin: 0 0 .65rem;
+  color: var(--muted);
+}
+
+.coursework-section,
+.guide-section {
+  margin-block: 1.35rem 0;
+}
+
+.coursework-section h2,
+.guide-section h2 {
+  margin: 0 0 .55rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.coursework-list {
+  display: grid;
+  gap: .65rem;
+}
+
+.coursework-item {
+  padding: .9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--panel);
+}
+
+.coursework-item h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  overflow-wrap: anywhere;
+}
+
+.coursework-item p {
+  margin: .35rem 0 0;
+  color: var(--muted);
+}
+
+.coursework-item .lesson-actions {
+  margin-top: .65rem;
+}
+
+.coursework-status,
+.guide-section p,
+.guide-section li {
+  color: var(--muted);
+}
+
+.coursework-status {
+  margin: 0;
+}
+
+.guide-section {
+  max-width: 48rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--border);
+}
+
+.guide-section p,
+.guide-section ol,
+.guide-section ul {
+  margin: .45rem 0 .6rem;
+}
+
+.coursework code {
+  overflow-wrap: anywhere;
+}

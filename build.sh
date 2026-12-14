@@ -9,6 +9,8 @@ jupyter book build --site
 python scripts/prepare_heading_navigation.py
 jupyter book build --html
 python scripts/localize_book_styles.py
+cp -R coursework _build/html/
+python scripts/prepare_coursework.py
 jupyter lite build --contents _build/lite-content --output-dir _build/html/lite
 python scripts/configure_lite_kernel.py
 

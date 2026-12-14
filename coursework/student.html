@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>学生操作说明 · 作业与考试</title>
+  <link rel="stylesheet" href="../style.css?v=b9d5031dda9f">
+  <link rel="stylesheet" href="coursework.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到学生操作说明</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">← 返回作业与考试</a>
+      <span class="term">101 怀柔示范班</span>
+    </div>
+  </header>
+  <main class="container coursework" id="main">
+    <header class="coursework-heading">
+      <h1>学生操作说明</h1>
+      <div class="lesson-actions">
+        <a class="button button-primary" href="./">查看已发布题目</a>
+        <a class="button button-secondary" href="upload.html">前往上传页</a>
+      </div>
+    </header>
+
+    <section class="guide-section" aria-labelledby="download">
+      <h2 id="download">1. 下载题目或在线打开</h2>
+      <p>在「课后作业以及考试」找到对应项目，点击「下载题目」。如果该项目提供「用 JupyterLite 打开」，可直接在浏览器做题。</p>
+      <p>如果你已经下载了题目，也可以打开<a href="../lite/lab/index.html">课程 JupyterLite</a>，用左侧文件栏的上传按钮导入 <code>.ipynb</code>，然后双击文件打开。</p>
+    </section>
+    <section class="guide-section" aria-labelledby="save">
+      <h2 id="save">2. 保存并下载自己的答案</h2>
+      <ol>
+        <li>完成题目，按作业要求运行需要检查的代码单元格，并点击保存按钮。</li>
+        <li>在左侧文件列表右键点击你编辑过的 Notebook，选择 <strong>Download</strong>。</li>
+        <li>在下载目录确认文件后缀为 <code>.ipynb</code>。按老师要求命名，例如 <code>HW01_学号.ipynb</code>。</li>
+      </ol>
+      <p>JupyterLite 中的修改存放在当前浏览器。提交前，请确认上传的是刚下载的答案文件。<a href="../jupyterlite-guide/#backup-exercise">查看 JupyterLite 保存与下载截图</a></p>
+    </section>
+    <section class="guide-section" aria-labelledby="submit">
+      <h2 id="submit">3. 上传并确认结果</h2>
+      <ol>
+        <li>打开<a href="upload.html">上传页</a>，选择与你的作业或考试对应的收件箱。若老师提供统一入口，先核对收件箱名称和提交要求。</li>
+        <li>按收件箱提示填写班级、学号等必填信息，选择你的 <code>.ipynb</code> 文件并提交。学生无需注册坚果云账号。</li>
+        <li>看到提交成功后，保留提交凭证和本地文件。考试若有专用入口或访问限制，以老师发布的安排为准。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

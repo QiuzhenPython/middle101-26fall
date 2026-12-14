@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>课后作业以及考试 · 101 怀柔示范班</title>
+  <link rel="stylesheet" href="../style.css?v=b9d5031dda9f">
+  <link rel="stylesheet" href="coursework.css">
+  <script src="coursework.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到作业和考试</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">← 返回课程首页</a>
+      <span class="term">101 怀柔示范班</span>
+    </div>
+  </header>
+  <main class="container coursework" id="main">
+    <header class="coursework-heading">
+      <h1>课后作业以及考试</h1>
+      <nav class="lesson-actions" aria-label="作业及考试入口">
+        <a class="button button-primary" href="upload.html">前往上传页</a>
+        <a class="button button-secondary" href="student.html">学生操作说明</a>
+        <a class="button button-secondary" href="teacher.html">教师操作说明</a>
+      </nav>
+    </header>
+
+    <section class="coursework-section" aria-labelledby="homework-title">
+      <h2 id="homework-title">课后作业</h2>
+      <div class="coursework-list" id="homework" aria-live="polite">正在读取作业列表…</div>
+    </section>
+    <section class="coursework-section" aria-labelledby="exams-title">
+      <h2 id="exams-title">考试发布</h2>
+      <div class="coursework-list" id="exams" aria-live="polite">正在读取考试列表…</div>
+    </section>
+    <noscript><p>请启用 JavaScript 查看发布列表，或查看上方的操作说明。</p></noscript>
+  </main>
+</body>
+</html>
