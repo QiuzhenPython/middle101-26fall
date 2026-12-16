@@ -69,3 +69,9 @@
 +  if (panel.isDisposed) return;
 @@ -414,0 +445 @@
 +    disableLayout: true,
+@@ -532,0 +564,2 @@
++    // Restored tabs can register before the notebook named in a presentation link.
++    const requestedPath = query.get('path')?.replace(/^\/+/, '');
+@@ -541 +574 @@
+-      if (autoPresent && !autoStarted) {
++      if (autoPresent && !autoStarted && (!requestedPath || panel.context.path === requestedPath)) {

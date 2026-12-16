@@ -79,7 +79,15 @@ def main():
                      '  font-size: 0.875rem;\n'
                      '  line-height: 1.35;\n'
                      '}\n')
-    rules.append('''/* Use the hidden outline's space on lecture reading pages. */
+    rules.append('''/* Keep MyST's offset paragraph links within the viewport on narrow screens. */
+@media (max-width: 640px) {
+  article .myst-jp-nb-block :is(h2, h3, h4, h5, h6):has(> .heading-text) {
+    padding-inline-end: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Use the hidden outline's space on lecture reading pages. */
 @media (min-width: 1024px) {
   article.article-grid:has(> .myst-jp-nb-block a[href*="/lite/lab/index.html?path="][href$=".ipynb"])
     > :is(.myst-fm-block, .myst-jp-nb-block) {
