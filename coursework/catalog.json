@@ -2,10 +2,10 @@
   "uploadUrl": "",
   "homework": [
     {
-      "id": "hw-06",
-      "title": "第 06 次作业",
-      "description": "请通过本次作业的坚果云收件箱上传 .ipynb 文件。题目下载链接待发布。",
-      "uploadUrl": "https://send2me.cn/SPWmtxIS/RMSetTKb5VWeNA"
+      "id": "hw-09",
+      "title": "第 09 讲课后作业 · 定义和调用函数",
+      "description": "共 4 题。请在题目下方的代码单元格中作答，运行后对照样例检查结果。",
+      "notebook": "homework-09.ipynb"
     }
   ],
   "exams": []
