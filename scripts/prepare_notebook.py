@@ -82,6 +82,18 @@ def markdown_cell(cell_id, markdown):
     return {"cell_type": "markdown", "id": cell_id, "metadata": {}, "source": markdown}
 
 
+def normalize_output_text(output):
+    # nbformat text fragments already contain their line breaks. JupyterLite
+    # renders arrays with extra commas, so join only text, never JSON or tracebacks.
+    if output.get("output_type") == "stream" and isinstance(output.get("text"), list):
+        output["text"] = "".join(output["text"])
+
+    data = output.get("data", {})
+    for mime, parts in data.items():
+        if mime.startswith("text/") and isinstance(parts, list):
+            data[mime] = "".join(parts)
+
+
 def prepare_lecture(slug, title, archive, interactive, base_path, web_root):
     filename = f"{slug}.ipynb"
     notebook = json.loads((ROOT / "source" / filename).read_text(encoding="utf-8"))
@@ -96,6 +108,8 @@ def prepare_lecture(slug, title, archive, interactive, base_path, web_root):
     for cell in browser_notebook["cells"]:
         if cell["cell_type"] == "markdown":
             cell["source"] = "".join(cell["source"]).replace("](assets/", f"]({base_path}/lite/files/assets/")
+        for output in cell.get("outputs", []):
+            normalize_output_text(output)
     write_notebook(interactive / filename, browser_notebook)
 
     reading_markdown(notebook, slug)
