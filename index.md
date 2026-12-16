@@ -10,3 +10,4 @@
 - [第 06 讲 · 数据结构基础](book/lecture-06.ipynb)
 - [第 07 讲 · 列表进阶](book/lecture-07.ipynb)
 - [第 08 讲 · 文件操作](book/lecture-08.ipynb)
+- [第 09 讲 · 定义和调用函数](book/lecture-09.ipynb)
