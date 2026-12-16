@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f6ef">
   <title>JupyterLite 运行说明 · 计算机编程基础 · 101 怀柔示范班</title>
   <link rel="stylesheet" href="../style.css?v=b9d5031dda9f">
-  <link rel="stylesheet" href="guide.css?v=lecture02-1">
+  <link rel="stylesheet" href="guide.css?v=052fab9be87b">
 </head>
 <body>
   <header class="site-header">
@@ -26,14 +26,17 @@
     <div class="guide-layout">
       <nav aria-label="说明目录">
         <a href="#run"><span>01</span> 运行代码</a>
-        <a href="#backup-exercise"><span>02</span> 保存与备份</a>
-        <a href="#notebook-updates"><span>03</span> 查看新版</a>
-        <a href="#delete-old-notebook"><span>04</span> 删除旧练习</a>
+        <a href="#kernel"><span>02</span> 选择内核</a>
+        <a href="#pyodide-help"><span>03</span> 启动失败</a>
+        <a href="#backup-exercise"><span>04</span> 保存与备份</a>
+        <a href="#notebook-updates"><span>05</span> 查看新版</a>
+        <a href="#delete-old-notebook"><span>06</span> 删除旧练习</a>
       </nav>
       <div class="guide-body">
         <section id="run">
           <h2><span>01</span> 运行第一段代码</h2>
-          <p>在<a href="../#lecture-02">课程首页的第 02 讲</a>点击「JupyterLite」，或用上方按钮打开 <code>lecture-02.ipynb</code>。第一次打开时，请等下方状态栏显示 <strong>Idle</strong>（就绪）。</p>
+          <p>在<a href="../#lecture-02">课程首页的第 02 讲</a>点击「JupyterLite」，或用上方按钮打开 <code>lecture-02.ipynb</code>。</p>
+          <p>如果弹出<a href="#kernel">内核选择窗口</a>，第一次运行选 <strong>Python (Pyodide)</strong>，点 <strong>Select</strong>。等页面下方显示 <strong>Idle</strong>（就绪）再运行代码。一直没就绪？查看<a href="#pyodide-help">启动失败的处理步骤</a>。</p>
           <div class="pair">
             <div>
               <h3>运行一个代码单元</h3>
@@ -44,8 +47,42 @@
           <p class="tip">只看讲义可以选「阅读讲义」。选「幻灯片放映」后，用方向键翻页，按 <kbd>Esc</kbd> 返回 Notebook。下文中的截图都可以点开放大。</p>
         </section>
 
+        <section id="kernel">
+          <h2><span>02</span> Kernel（内核）选哪个？</h2>
+          <p>内核负责运行代码，也会记住你定义的变量和函数。如果状态栏已经显示 <strong>Python (Pyodide) | Idle</strong>，可以直接运行，无需重新选择。</p>
+          <dl class="kernel-choices">
+            <div>
+              <dt>第一次运行，或想从头开始</dt>
+              <dd>选 <strong>Python (Pyodide)</strong>，启动一个新的 Python 内核。从第一格开始按顺序运行。</dd>
+            </div>
+            <div>
+              <dt>接着做刚才的练习</dt>
+              <dd>在 <strong>Connect to Existing python Kernel</strong> 下找当前文件名，例如第 02 讲的 <code>lecture-02.ipynb</code>（括号里是内核编号）。连回原来的内核，就能继续用刚才的变量。找不到时，选 <strong>Python (Pyodide)</strong>，从头运行。</dd>
+            </div>
+            <div>
+              <dt>只想看讲义</dt>
+              <dd>选 <strong>No Kernel</strong>，可以阅读，不能运行代码。也可以回到<a href="../#course">课程首页</a>点「阅读讲义」。</dd>
+            </div>
+          </dl>
+          <p>选好后点 <strong>Select</strong>。建议先不勾选 <strong>Always start the preferred kernel</strong>（总是启动首选内核）。</p>
+          <p class="tip">不同讲义尽量用各自的内核。第 02 讲如果连到第 09 讲的内核，两份讲义会共用变量，运行结果可能互相影响。</p>
+        </section>
+
+        <section id="pyodide-help">
+          <h2><span>03</span> Pyodide 启动失败怎么办？</h2>
+          <p>第一次打开讲义时，浏览器需要一些时间加载 Python。如果一直没有出现 <strong>Idle</strong>，或提示启动失败，按顺序尝试以下方法。恢复后就可以继续做练习。</p>
+          <ol>
+            <li><strong>检查内核。</strong>如果显示 <strong>No Kernel</strong>，在顶部菜单点 <strong>Kernel → Change Kernel…</strong>，选 <strong>Python (Pyodide)</strong>，再点 <strong>Select</strong>。</li>
+            <li><strong>重启内核。</strong>先保存练习，再选 <strong>Kernel → Restart Kernel…</strong>，点 <strong>Restart</strong> 确认。重启会清空内存中的变量和函数。等到 <strong>Idle</strong> 后，从头按顺序运行需要的代码单元。</li>
+            <li><strong>重新打开讲义。</strong>先<a href="#backup-exercise">保存并下载备份</a>，关闭多余的讲义标签页，刷新网页，再从<a href="../#course">课程首页</a>打开这一讲。</li>
+            <li><strong>检查网络和浏览器。</strong>确认网络连接正常，再用最新版 Chrome 或 Firefox 打开课程网站。仍然失败时，把讲次和报错截图发给老师。</li>
+          </ol>
+          <p class="warning">不要点击 <strong>Clear Browser Data</strong>。它会删除保存在当前浏览器里的练习和设置。</p>
+          <p class="tip"><strong>怎样确认恢复了？</strong>在第 02 讲点击第一段代码，按 <kbd>Shift</kbd> + <kbd>Enter</kbd>。再运行一次，确认左侧的执行编号变了，下方显示 <code>Hello, Python!</code>。</p>
+        </section>
+
         <section id="backup-exercise">
-          <h2><span>02</span> 保存练习，下载备份</h2>
+          <h2><span>04</span> 保存练习，下载备份</h2>
           <p><strong>保存的练习只在这台设备的当前浏览器里。</strong>老师的原稿和同学的文件不会改变。换电脑、换浏览器或清除站点数据前，请先下载备份。</p>
           <div class="pair">
             <div>
@@ -64,7 +101,7 @@
         </section>
 
         <section id="notebook-updates">
-          <h2 id="lite-guide-use"><span>03</span> 查看老师的新版，保留自己的练习</h2>
+          <h2 id="lite-guide-use"><span>05</span> 查看老师的新版，保留自己的练习</h2>
           <p>老师更新第 02 讲后，课程链接和文件名仍然是原来的。如果你保存过同名文件，浏览器会优先打开你的副本，刷新后也可能看到旧内容。没有保存过副本时，重新打开就能看到新版。</p>
           <p class="tip"><strong>只想看新版？</strong>在课程首页复制第 02 讲的「JupyterLite」链接，用另一个没保存过这讲的浏览器打开。原来的练习会保留。</p>
           <h3>想在同一个浏览器里保留两份？</h3>
@@ -95,7 +132,7 @@
         </section>
 
         <section id="delete-old-notebook">
-          <h2><span>04</span> 删除不再需要的旧练习</h2>
+          <h2><span>06</span> 删除不再需要的旧练习</h2>
           <p>下面只删除上一节改名保存的练习，保留 <code>lecture-02.ipynb</code>。如果你只想看新版，按<a href="#notebook-updates">上面的步骤</a>操作即可，无需删除文件。</p>
           <p class="warning"><strong>删除后不能撤销。</strong>先<a href="#backup-exercise">下载备份</a>，确认文件已保存在电脑上。请勿点击 <strong>Clear Browser Data</strong>，以免清掉其他练习。</p>
           <ol class="delete-steps">
