@@ -25,7 +25,15 @@ footer{margin-top:20px}
 button{border:1px solid #b5c4bb;padding:8px 14px;cursor:pointer;color:inherit;background:#fffef9}
 #confirm{background:#103c35;color:#fff;border-color:#103c35}
 [hidden]{display:none!important}button:hover{filter:brightness(.93)}
-button:disabled{opacity:.65;cursor:wait}
+button:disabled{cursor:not-allowed}
+#confirm:disabled{background:#e1e7e3;border-color:#bacbc1;color:#40574f}
+button[aria-busy="true"]:disabled{cursor:progress}
+#legacy{margin-top:13px;padding:10px 13px;border:1px solid #d7b77c;border-radius:7px;background:#fff5de;color:#6b4112}
+#legacy:has(input:checked){background:#eaf4ed;border-color:#9ebdab;color:#103c35}
+#legacy label{display:flex;align-items:flex-start;gap:9px;margin-top:5px;cursor:pointer}
+#checked{width:19px;height:19px;flex-shrink:0;margin:3px 0 0;accent-color:#103c35;cursor:pointer}
+#remote{font-weight:600;text-underline-offset:3px}
+@media(max-height:660px){main{padding-block:16px}h1{margin:10px 0;font-size:23px}section{padding:10px 14px}p,footer,details,label{margin-top:10px}}
 a{color:#165d50}
 details{margin-top:12px}
 summary{cursor:pointer;color:#165d50}
@@ -42,9 +50,12 @@ small{display:block;color:#6f4a2b;margin-top:12px}
 <div id="review" hidden>
 <details><summary id="summary">预览提交内容</summary><pre id="preview" dir="auto"></pre></details>
 <label for="message">提交说明</label><input id="message" maxlength="160" autocomplete="off">
-<label id="legacy" hidden><input type="checkbox" id="checked" style="width:auto"> 这是旧浏览器副本。我已对照 GitHub 原稿，确认可以更新。</label>
+<div id="legacy" hidden>
+<div id="guidance">旧副本缺少版本记录，请先<span id="reference"></span>。</div>
+<label><input type="checkbox" id="checked" aria-describedby="guidance"><span>我已核对原稿，确认可以更新。</span></label>
+</div>
 <small>提交后，讲义和单元格输出将公开。请确认内容适合全班查看，不含个人信息或密钥。</small>
 </div>
 <a id="remote" target="_blank" rel="noopener noreferrer" hidden>对照 GitHub 原稿</a>
-<footer><button id="cancel">关闭</button><button id="confirm" hidden>提交到 GitHub</button></footer>
+<footer id="actions"><button id="cancel">关闭</button><button id="confirm" hidden>提交到 GitHub</button></footer>
 </main></body></html>

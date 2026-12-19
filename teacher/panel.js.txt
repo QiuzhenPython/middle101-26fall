@@ -9,8 +9,14 @@ const statusText=(text,failed=false)=>{
   $('status').classList.toggle('error',failed);
 };
 async function api(action,body={}) {
-  const response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Middle101':'1'},body:JSON.stringify(body)});
-  const data=await response.json();
+  let response, data;
+  try {
+    response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Middle101':'1'},
+      signal:AbortSignal.timeout(60000),body:JSON.stringify(body)});
+    data=await response.json();
+  } catch {
+    throw new Error(action==='commit'?'未收到 GitHub 提交结果。':'未能连接教师服务，请关闭窗口后重试。');
+  }
   if(response.ok)return data;
   if([401,403].includes(response.status))tell('expired');
   throw new Error(data.message || '授权服务暂不可用。');
@@ -62,19 +68,36 @@ async function run() {
   $('message').value=(sha?'更新 ':'新增 ')+path.split('/').pop();
   $('review').hidden=false;
   $('cancel').textContent='仅本地保存';
-  $('confirm').hidden=false;
-  if(draft.unversioned) {
+  const needsReview=Boolean(draft.unversioned && sha);
+  const updateConfirmation=()=>{
+    const blocked=needsReview && !$('checked').checked;
+    $('confirm').disabled=blocked;
+    $('confirm').textContent=blocked?'请先勾选确认':'提交到 GitHub';
+    $('confirm').title=blocked?'请核对 GitHub 原稿并勾选上方确认框':'将这份文件提交到 main';
+    const note=needsReview?(blocked?'尚未提交。':'已确认，可以提交。'):
+      (sha?'已核对 main 版本。':'这是新文件，提交后不会自动加入课程目录。');
+    statusText(draft.note+' '+note);
+  };
+  if(needsReview) {
     $('legacy').hidden=false;
-    $('confirm').disabled=true;
-    $('checked').onchange=()=>{ $('confirm').disabled=!$('checked').checked; };
+    $('reference').append($('remote'));
+    $('checked').checked=false;
+    $('checked').onchange=updateConfirmation;
   }
-  statusText(draft.note+' '+(sha?'已核对 main 版本。':'这是新文件，提交后不会自动加入课程目录。'));
+  updateConfirmation();
+  $('confirm').hidden=false;
   $('confirm').onclick=async e=>{
-    if(!e.isTrusted || $('confirm').disabled)return;
+    if(!e.isTrusted || $('confirm').disabled || (needsReview && !$('checked').checked))return;
     const message=$('message').value.trim();
     if(!message){$('message').focus();return;}
     $('confirm').disabled=true;
     $('cancel').disabled=true;
+    $('checked').disabled=true;
+    $('checked').onchange=null;
+    $('message').readOnly=true;
+    $('confirm').textContent='正在提交…';
+    $('confirm').setAttribute('aria-busy','true');
+    $('confirm').removeAttribute('title');
     statusText('正在提交，请保留此窗口…');
     try {
       const result=await api('commit',{...base,content,message});
@@ -86,6 +109,8 @@ async function run() {
     }catch(error) {
       statusText(error.message+' 请先核对仓库状态，浏览器副本已保留。',true);
     }finally{
+      $('actions').before($('remote'));
+      $('confirm').removeAttribute('aria-busy');
       $('cancel').disabled=false;
       $('cancel').textContent='关闭';
       $('confirm').hidden=true;
