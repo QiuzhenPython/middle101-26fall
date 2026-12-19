@@ -143,7 +143,7 @@ function publish(widget, user) {
   const editing = ctx?.path;
   const opened = openPublisher(()=>proposal(widget,user), (sha,draft)=>{
     if (ctx && !ctx.isDisposed && ctx.path === editing) {
-      const revision = {path:draft.path,sha};
+      const revision = {path:draft.path,sha,previous:draft.sha,submittedAt:Date.now()};
       if (!revisions.has(ctx)) revisions.set(ctx,new Map());
       revisions.get(ctx).set(editing,revision);
       if (ctx.path.endsWith('.ipynb') && typeof ctx.model.setMetadata === 'function') {
@@ -159,6 +159,11 @@ function publish(widget, user) {
 window.addEventListener('keydown', event=>{
   if (!(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey ||
       event.isComposing || (event.key.toLowerCase() !== 's' && event.code !== 'KeyS')) return;
+  if (document.getElementById('m101-update')) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    return;
+  }
   const app=window.jupyterapp;
   const widget=app?.shell?.currentWidget;
   const user=teacher();
@@ -177,3 +182,8 @@ window.addEventListener('keydown', event=>{
     notice('请先打开需要保存的文件。');
   }
 },true);
+
+// Keep notebook opening and saving independent if an update check is offline.
+import('./lecture-updates.js')
+  .then(({watchLectures})=>watchLectures(notice,ctx=>revisions.delete(ctx)))
+  .catch(()=>{});

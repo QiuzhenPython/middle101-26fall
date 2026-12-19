@@ -1,0 +1,27 @@
+#m101-update {
+  box-sizing:border-box; width:min(470px,calc(100vw - 32px)); padding:26px;
+  margin:auto; max-height:calc(100dvh - 36px); overflow:auto;
+  background:#fffef9; color:#162f2a; border:1px solid #d2dace;
+  border-radius:13px; box-shadow:0 14px 54px #081e2840; text-align:left;
+  font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+#m101-update::backdrop{background:#102d2a69}
+#m101-update [hidden]{display:none!important}
+#m101-update .m101-label{font-size:13px;color:#476c62}
+#m101-update h2{color:inherit;font-family:inherit;font-size:22px;font-weight:700;line-height:1.4;margin:8px 0 12px}
+#m101-update p{color:inherit;font:inherit;margin:12px 0}
+#m101-update .m101-copy{border-radius:7px;background:#edf3ed;color:#254e42;padding:12px 14px;font-size:13px}
+#m101-update code{display:block;padding:0;margin:4px 0 0;background:none;font:13px/1.6 ui-monospace,monospace;color:inherit;overflow-wrap:anywhere;white-space:normal}
+#m101-update .m101-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+#m101-update button,#m101-update select{padding:8px 13px;cursor:pointer;border-radius:6px;border:1px solid #a0b2a8;color:#143f35;background:#fffef9;font:inherit}
+#m101-update select{width:100%}
+#m101-update button.update{background:#103c35;color:white;border-color:#103c35}
+#m101-update button:disabled{cursor:progress;opacity:.7}
+#m101-update button:hover{filter:brightness(.94)}
+#m101-update :focus-visible{outline:2px solid #ae5c25;outline-offset:2px}
+#m101-update .m101-result{font-size:14px}
+#m101-update .failed{color:#963819}
+@media(max-width:440px){
+  #m101-update{padding:20px}
+  #m101-update .m101-actions button{width:100%}
+}

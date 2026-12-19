@@ -63,9 +63,25 @@ def main():
     assets = ROOT / "assets"
     for name in ("teacher-ui.js", "teacher-ui.css"):
         copyfile(assets / name, LITE / name)
-    data = json.dumps(published_files(), ensure_ascii=False, separators=(",", ":"))
+    published = published_files()
+    versions = {}
+    for name, entry in published["targets"].items():
+        if not re.fullmatch(r"lecture-\d{2,}\.ipynb", name):
+            continue
+        content = (LITE / "files" / name).read_bytes()
+        revision = json.loads(content)["metadata"]["middle101_revision"]
+        if revision != {"path": entry["path"], "sha": entry["sha"]}:
+            raise ValueError(f"Stale JupyterLite notebook: {name}")
+        versions[name] = {"sha": entry["sha"], "digest": hashlib.sha256(content).hexdigest()}
+    (LITE / "lecture-versions.json").write_text(json.dumps(versions, indent=2) + "\n", encoding="utf-8")
+    updates = (assets / "lecture-updates.js").read_bytes()
+    updates_name = f"lecture-updates.{hashlib.sha256(updates).hexdigest()[:12]}.js"
+    (LITE / updates_name).write_bytes(updates)
+    data = json.dumps(published, ensure_ascii=False, separators=(",", ":"))
     script = "const course = " + data + ";\n" + (assets / "github-save.js").read_text(encoding="utf-8")
+    script = script.replace("./lecture-updates.js", "./" + updates_name)
     style = (assets / "github-save.css").read_text(encoding="utf-8")
+    style += "\n" + (assets / "lecture-updates.css").read_text(encoding="utf-8")
     version = hashlib.sha256((script + style).encode()).hexdigest()[:12]
     (LITE / "github-save.js").write_text(script, encoding="utf-8")
     (LITE / "github-save.css").write_text(style, encoding="utf-8")
