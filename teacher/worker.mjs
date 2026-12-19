@@ -58,12 +58,24 @@ function redirect(url, ...cookies) {
   for(const c of cookies) h.append('Set-Cookie',c);
   return new Response(null,{status:303,headers:h});
 }
+// The course uses workerd's 2026-07-01 compatibility date. Reject every
+// redirect here, without forwarding a credential to a second destination.
+async function githubRequest(url,init,stage) {
+  let response;
+  try {
+    response=await fetch(url,{...init,redirect:'manual',signal:AbortSignal.timeout(20000)});
+  } catch {
+    throw new Failure(502,stage+'时无法连接 GitHub，请稍后重试。');
+  }
+  requireThat(response.status<300 || response.status>=400,502,stage+'时 GitHub 返回了重定向，已停止请求。');
+  return response;
+}
 async function git(token,path,body) {
-  const response=await fetch(API+path,{
-    method:body?'PUT':'GET', redirect:'error', signal:AbortSignal.timeout(20000),
+  const response=await githubRequest(API+path,{
+    method:body?'PUT':'GET',
     headers:{Authorization:'Bearer '+token,'User-Agent':'Middle101-Teacher','Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
     body:body?JSON.stringify(body):undefined
-  });
+  },body?'提交讲义':path.startsWith('/user')?'检查账号权限':'读取仓库版本');
   if(response.status===401) throw new Failure(401,'GitHub 授权已失效，请重新登录。');
   if(response.status===403) throw new Failure(403,'GitHub 拒绝了操作，请检查仓库权限、分支规则或 API 限额。');
   if(response.status===409 || response.status===422) throw new Failure(409,'提交冲突或文件不符合仓库规则。请核对 main 最新版本。');
@@ -139,13 +151,13 @@ async function handle(req,env) {
   if(path==='/callback' && req.method==='GET') {
     const login=await read(req,key,'m101-login');
     requireThat(login.state===query.get('state') && query.get('code'),400,'登录取消或验证已过期，请从课程页重新登录。');
-    const result=await fetch('https://github.com/login/oauth/access_token',{
-      method:'POST',redirect:'error',headers:{Accept:'application/json','Content-Type':'application/json','User-Agent':'Middle101-Teacher'},signal:AbortSignal.timeout(20000),
+    const result=await githubRequest('https://github.com/login/oauth/access_token',{
+      method:'POST',headers:{Accept:'application/json','Content-Type':'application/json','User-Agent':'Middle101-Teacher'},
       body:JSON.stringify({client_id:env.CLIENT_ID,client_secret:env.CLIENT_SECRET,code:query.get('code'),
         redirect_uri:origin+'/callback',code_verifier:login.verifier})
-    });
-    const grant=await result.json();
-    requireThat(result.ok && grant.access_token,401,'GitHub 未能完成授权，请重新登录。');
+    },'验证教师登录');
+    const grant=await result.json().catch(()=>null);
+    requireThat(result.ok && grant?.access_token,401,'GitHub 未能完成授权，请重新登录。');
     const token=grant.access_token;
     const user=await identity(token);
     const duration=Math.min(LIFE,grant.expires_in||LIFE);

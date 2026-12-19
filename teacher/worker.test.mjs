@@ -14,6 +14,7 @@ function request(path,init,config=env){return worker.fetch(new Request(base+path
 test('login, authorization, optimistic concurrency and explicit publication',async t=>{
   let current=sha,write=true,posted=0,target='selected', count=1, permissions={contents:'write',metadata:'read'};
   t.mock.method(globalThis,'fetch',async(url,options)=>{
+    assert.equal(options.redirect,'manual');
     const {pathname,host}=new URL(url);
     if(host==='github.com' && pathname==='/login/oauth/access_token'){
       assert.equal(JSON.parse(options.body).code_verifier.length,43);
