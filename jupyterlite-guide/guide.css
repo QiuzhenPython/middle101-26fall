@@ -74,6 +74,7 @@
   font: .91em ui-monospace, Menlo, Consolas, monospace;
   overflow-wrap: anywhere;
 }
+.guide-body code { display: inline-block; max-width: 100%; }
 .guide-body kbd { border: 1px solid var(--border); background: white; }
 .guide-body .tip, .guide-body .warning {
   margin-top: 1rem;
@@ -90,7 +91,9 @@
   gap: 1.4rem;
   margin: 1.15rem 0 0;
 }
-.pair h3 { margin-top: 0; }
+.pair h3:first-child { margin-top: 0; }
+#notebook-updates .pair + .pair { padding-top: 1.15rem; border-top: 1px solid var(--border); }
+#notebook-updates .pair { margin-bottom: 1rem; }
 .screenshot { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
 .screenshot img {
   display: block;
@@ -138,9 +141,11 @@
 .delete-steps li { counter-increment: step; }
 .delete-steps li + li { border-top: 1px solid var(--border); padding-top: 1.1rem; margin-top: 1.1rem; }
 .delete-steps h3::before { content: counter(step) ". "; color: var(--accent); }
-.guide-body details { border-block: 1px solid var(--border); padding: .85rem 0; }
-.guide-body summary { cursor: pointer; font-weight: 650; }
-.guide-body details ol { margin-top: .8rem; }
+.guide-body details { border-top: 1px solid var(--border); padding-block: .85rem; }
+.guide-body details:first-of-type { margin-top: 1rem; }
+.guide-body details:last-child { padding-bottom: 0; }
+.guide-body summary { color: var(--teal); cursor: pointer; font-weight: 650; }
+.guide-body summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 58rem) {
   .guide-layout { grid-template-columns: minmax(0,1fr); gap: 1rem; }
   .guide-layout nav { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); }

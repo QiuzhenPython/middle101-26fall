@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="用第 02 讲练习运行 Python、保存和下载笔记。了解 JupyterLite 如何自动检测讲义更新，以及打开新版后怎样找回原来的练习。">
   <title>JupyterLite 运行说明 · 计算机编程基础 · 101 怀柔示范班</title>
-  <link rel="stylesheet" href="../style.css?v=b9d5031dda9f">
-  <link rel="stylesheet" href="guide.css?v=052fab9be87b">
+  <link rel="stylesheet" href="../style.css?v=28733191c46e">
+  <link rel="stylesheet" href="guide.css?v=c84497f47610">
 </head>
 <body>
   <header class="site-header">
@@ -19,7 +20,7 @@
     <div class="guide-heading">
       <div>
         <h1>JupyterLite 运行说明</h1>
-        <p>跟着第 02 讲练习，在浏览器里运行 Python、保存代码和整理讲义。</p>
+        <p>以第 02 讲为例，学习运行 Python、保存练习和更新讲义。</p>
       </div>
       <a class="button button-primary" href="../lite/lab/index.html?path=lecture-02.ipynb" target="_blank" rel="noopener">打开第 02 讲 <span aria-hidden="true">↗</span></a>
     </div>
@@ -29,42 +30,43 @@
         <a href="#kernel"><span>02</span> 选择内核</a>
         <a href="#pyodide-help"><span>03</span> 启动失败</a>
         <a href="#backup-exercise"><span>04</span> 保存与备份</a>
-        <a href="#notebook-updates"><span>05</span> 查看新版</a>
-        <a href="#delete-old-notebook"><span>06</span> 删除旧练习</a>
+        <a href="#notebook-updates"><span>05</span> 讲义更新</a>
+        <a href="#delete-old-notebook"><span>06</span> 整理旧练习</a>
       </nav>
       <div class="guide-body">
         <section id="run">
           <h2><span>01</span> 运行第一段代码</h2>
           <p>在<a href="../#lecture-02">课程首页的第 02 讲</a>点击「JupyterLite」，或用上方按钮打开 <code>lecture-02.ipynb</code>。</p>
-          <p>如果弹出<a href="#kernel">内核选择窗口</a>，第一次运行选 <strong>Python (Pyodide)</strong>，点 <strong>Select</strong>。等页面下方显示 <strong>Idle</strong>（就绪）再运行代码。一直没就绪？查看<a href="#pyodide-help">启动失败的处理步骤</a>。</p>
+          <p>如果看到「第 02 讲有新版本」，先按<a href="#notebook-updates">讲义更新说明</a>选择要打开的版本。</p>
+          <p>第一次运行时，如果弹出<a href="#kernel">内核选择窗口</a>，选 <strong>Python (Pyodide)</strong>，点 <strong>Select</strong>。等页面下方显示 <strong>Idle</strong>（就绪）再运行代码。一直没就绪？查看<a href="#pyodide-help">启动失败的处理步骤</a>。</p>
           <div class="pair">
             <div>
               <h3>运行一个代码单元</h3>
-              <p>点击第一段代码，按 <kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>Enter</kbd>。下方会显示 <code>Hello, Python!</code>，光标移到下一格。</p>
+              <p>点一下 <code>print("Hello, Python!")</code> 所在的单元格，按 <kbd>Shift</kbd> + <kbd>Enter</kbd>。下方会显示 <code>Hello, Python!</code>，光标移到下一格。</p>
             </div>
             <a class="screenshot" href="images/run.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 第 02 讲的第一段代码及其输出 Hello, Python!"><img src="images/run.png" width="790" height="138" alt="第 02 讲的第一段代码及其输出 Hello, Python!"></a>
           </div>
-          <p class="tip">只看讲义可以选「阅读讲义」。选「幻灯片放映」后，用方向键翻页，按 <kbd>Esc</kbd> 返回 Notebook。下文中的截图都可以点开放大。</p>
+          <p class="tip">只看讲义可以选「阅读讲义」。选「幻灯片放映」后，用方向键翻页，按 <kbd>Esc</kbd> 返回 Notebook。本页截图都可以点开放大。</p>
         </section>
 
         <section id="kernel">
           <h2><span>02</span> Kernel（内核）选哪个？</h2>
-          <p>内核负责运行代码，也会记住你定义的变量和函数。如果状态栏已经显示 <strong>Python (Pyodide) | Idle</strong>，可以直接运行，无需重新选择。</p>
+          <p>内核负责运行代码。看到 <strong>Python (Pyodide)</strong> 和 <strong>Idle</strong> 就可以运行。保存文件会保留代码和已有的输出。重新启动内核后，要再次运行代码才能用之前定义的变量和函数。</p>
           <dl class="kernel-choices">
             <div>
               <dt>第一次运行，或想从头开始</dt>
-              <dd>选 <strong>Python (Pyodide)</strong>，启动一个新的 Python 内核。从第一格开始按顺序运行。</dd>
+              <dd>选 <strong>Python (Pyodide)</strong>，启动一个新的 Python 内核。从第一个代码单元格开始按顺序运行。</dd>
             </div>
             <div>
               <dt>接着做刚才的练习</dt>
-              <dd>在 <strong>Connect to Existing python Kernel</strong> 下找当前文件名，例如第 02 讲的 <code>lecture-02.ipynb</code>（括号里是内核编号）。连回原来的内核，就能继续用刚才的变量。找不到时，选 <strong>Python (Pyodide)</strong>，从头运行。</dd>
+              <dd>如果 <strong>Connect to Existing…</strong> 下列出了当前文件名，如 <code>lecture-02.ipynb</code>，可以连回仍在运行的内核，继续用刚才的变量。找不到时，选 <strong>Python (Pyodide)</strong>，从头运行。</dd>
             </div>
             <div>
               <dt>只想看讲义</dt>
               <dd>选 <strong>No Kernel</strong>，可以阅读，不能运行代码。也可以回到<a href="../#course">课程首页</a>点「阅读讲义」。</dd>
             </div>
           </dl>
-          <p>选好后点 <strong>Select</strong>。建议先不勾选 <strong>Always start the preferred kernel</strong>（总是启动首选内核）。</p>
+          <p>选好后点 <strong>Select</strong>。如果想每次自己选内核，请勿勾选 <strong>Always start the preferred kernel</strong>（总是启动首选内核）。</p>
           <p class="tip">不同讲义尽量用各自的内核。第 02 讲如果连到第 09 讲的内核，两份讲义会共用变量，运行结果可能互相影响。</p>
         </section>
 
@@ -75,7 +77,7 @@
             <li><strong>检查内核。</strong>如果显示 <strong>No Kernel</strong>，在顶部菜单点 <strong>Kernel → Change Kernel…</strong>，选 <strong>Python (Pyodide)</strong>，再点 <strong>Select</strong>。</li>
             <li><strong>重启内核。</strong>先保存练习，再选 <strong>Kernel → Restart Kernel…</strong>，点 <strong>Restart</strong> 确认。重启会清空内存中的变量和函数。等到 <strong>Idle</strong> 后，从头按顺序运行需要的代码单元。</li>
             <li><strong>重新打开讲义。</strong>先<a href="#backup-exercise">保存并下载备份</a>，关闭多余的讲义标签页，刷新网页，再从<a href="../#course">课程首页</a>打开这一讲。</li>
-            <li><strong>检查网络和浏览器。</strong>确认网络连接正常，再用最新版 Chrome 或 Firefox 打开课程网站。仍然失败时，把讲次和报错截图发给老师。</li>
+            <li><strong>检查网络和浏览器。</strong>确认网络连接正常。换用新版 Chrome 或 Firefox 前，先下载练习，其他浏览器看不到这里的文件。仍然失败时，把讲次和报错截图发给老师。</li>
           </ol>
           <p class="warning">不要点击 <strong>Clear Browser Data</strong>。它会删除保存在当前浏览器里的练习和设置。</p>
           <p class="tip"><strong>怎样确认恢复了？</strong>在第 02 讲点击第一段代码，按 <kbd>Shift</kbd> + <kbd>Enter</kbd>。再运行一次，确认左侧的执行编号变了，下方显示 <code>Hello, Python!</code>。</p>
@@ -83,68 +85,96 @@
 
         <section id="backup-exercise">
           <h2><span>04</span> 保存练习，下载备份</h2>
-          <p><strong>保存的练习只在这台设备的当前浏览器里。</strong>老师的原稿和同学的文件不会改变。换电脑、换浏览器或清除站点数据前，请先下载备份。</p>
-          <p>学生按 <kbd>⌘ S</kbd>（Mac）或 <kbd>Ctrl S</kbd>（Windows、Linux），或点保存图标，都只保存到当前浏览器，不会弹出 GitHub 窗口。无需登录。交作业请用<a href="../coursework/">作业区</a>指定的收件链接。</p>
-          <p>教师在课程首页或 JupyterLite 点「教师登录」，使用有课程仓库写入权限的 GitHub 账号授权。页面显示「教师模式」和用户名后，按保存快捷键可预览并确认提交到 <code>main</code>。工具栏和自动保存仍只保存到浏览器。在共用电脑上请记得退出教师模式和 GitHub。</p>
+          <p><strong>练习保存在这台设备的当前浏览器里，无需登录。</strong>点工具栏的保存图标，或按 <kbd>⌘</kbd> + <kbd>S</kbd>（Mac）、<kbd>Ctrl</kbd> + <kbd>S</kbd>（Windows 和 Linux）。自动保存的位置也一样。</p>
+          <p>你的修改不会影响老师的讲义或同学的练习。如果是作业，保存后还要按<a href="../coursework/">作业区</a>的说明单独提交。</p>
           <div class="pair">
             <div>
               <h3>在原来的浏览器继续练习</h3>
-              <p>点工具栏的保存图标，或选 <strong>File → Save Notebook</strong>。下次用同一浏览器打开第 02 讲，就能接着做。找不到文件时，点左侧漏斗图标，输入 <code>lecture-02</code> 筛选。</p>
+              <p>下次在同一台电脑上，用原来的浏览器打开第 02 讲。如果浏览器有多个用户，选上次使用的那个。也可以点左侧文件列表上方的漏斗图标，输入 <code>lecture-02</code>，双击要打开的文件。</p>
             </div>
             <a class="screenshot" href="images/single.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 左侧文件列表筛选出 lecture-02.ipynb"><img src="images/single.png" width="796" height="340" alt="左侧文件列表筛选出 lecture-02.ipynb"></a>
           </div>
           <div class="pair">
             <div>
               <h3>把练习下载到电脑</h3>
-              <p>保存后，在左侧右键点击文件，选 <strong>Download</strong>（下载）。在电脑的下载目录里确认已有 <code>.ipynb</code> 文件。</p>
+              <p>先保存，再在左侧右键点击要备份的文件，选 <strong>Download</strong>（下载）。在电脑的下载文件夹里确认已有 <code>.ipynb</code> 文件。</p>
             </div>
             <a class="screenshot" href="images/download.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 右键菜单中的 Download 选项"><img src="images/download.png" width="642" height="148" alt="右键菜单中的 Download 选项"></a>
           </div>
+          <p class="warning">换电脑、换浏览器或清除站点数据前，请先下载备份。在无痕窗口里做练习，关闭窗口后可能找不回文件。</p>
+          <details>
+            <summary>换了电脑，怎样接着做练习？</summary>
+            <p>把下载的文件复制到新电脑，先改成容易辨认的名字，如 <code>lecture-02-notes.ipynb</code>。打开 JupyterLite，点左侧文件列表上方的向上箭头（<strong>Upload Files</strong>），选择这个文件，再双击打开。如果提示已有同名文件，先取消，换个名字再试。</p>
+          </details>
+          <details>
+            <summary>怎样给浏览器里的练习改名？</summary>
+            <p>更新讲义时系统会自动备份，无需手动改名。如果你想单独整理笔记，可以按下面的步骤操作。</p>
+            <div class="pair">
+              <ol>
+                <li>先<a href="#backup-exercise">保存并下载备份</a>。点击讲义标签上的 × 关闭这份讲义，保留 JupyterLite 网页。</li>
+                <li>在左侧右键点击 <code>lecture-02.ipynb</code>，选择 <strong>Rename</strong>（重命名）。</li>
+                <li>把练习改名为 <code>lecture-02-notes.ipynb</code>，按回车。若已有同名文件，换一个新名字，保留 <code>.ipynb</code> 后缀。</li>
+                <li>从课程首页重新打开第 02 讲，就能分别打开课程讲义和改名后的练习。</li>
+              </ol>
+              <a class="screenshot" href="images/rename.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 右键菜单中的 Rename 用来给练习改名"><img src="images/rename.png" width="642" height="112" alt="右键菜单中的 Rename 用来给练习改名"></a>
+            </div>
+            <fieldset>
+              <legend>对照左侧文件列表</legend>
+              <input type="radio" name="stage" id="before">
+              <label for="before">改名前</label>
+              <input type="radio" name="stage" id="after" checked>
+              <label for="after">改名并重新打开后</label>
+              <figure class="pair before">
+                <figcaption>筛选结果里只有 <code>lecture-02.ipynb</code>。如果保存过练习，这个文件里就是你上次保存的内容。</figcaption>
+                <a class="screenshot" href="images/single.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 改名前只有 lecture-02.ipynb"><img src="images/single.png" width="796" height="340" alt="改名前只有 lecture-02.ipynb"></a>
+              </figure>
+              <figure class="pair after">
+                <figcaption><strong>两份文件可以分别打开。</strong><br><code>lecture-02-notes.ipynb</code> 是改名保留的练习。双击它可以继续编辑。<br><code>lecture-02.ipynb</code> 是重新从课程网站打开的讲义。</figcaption>
+                <a class="screenshot" href="images/both.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 改名后列表里同时有 lecture-02-notes.ipynb 和 lecture-02.ipynb"><img src="images/both.png" width="796" height="388" alt="改名后列表里同时有 lecture-02-notes.ipynb 和 lecture-02.ipynb"></a>
+              </figure>
+            </fieldset>
+          </details>
         </section>
 
         <section id="notebook-updates">
-          <h2 id="lite-guide-use"><span>05</span> 查看老师的新版，保留自己的练习</h2>
-          <p>打开第 02–09 讲时，JupyterLite 会检查当前浏览器里的讲义版本。发现老师发布了新版时，你可以选择要打开的版本。无需登录。如果旧副本没有版本记录，系统会比较文字和代码，内容不同时会提示你选择。</p>
-          <ul>
-            <li><strong>打开最新版</strong>会先把原文件另存一份，检查备份完整后再打开新版。老师的讲义仍用原文件名。你的笔记、练习和运行结果都留在备份里，不会自动合并到新版。</li>
-            <li><strong>继续使用本地副本</strong>会保留当前讲义和全部修改。下次重新打开这份讲义时，如果网站版本仍不同，还会提示你选择。</li>
-          </ul>
-          <p class="tip"><strong>找回练习</strong>　打开 JupyterLite 左侧文件列表，按讲次找带有「本地副本」和日期的文件，例如 <code>lecture-02（本地副本 20261219-090000）.ipynb</code>。双击它即可继续编辑。备份保存在这台设备的当前浏览器中，换设备或清除浏览器数据前请<a href="#backup-exercise">下载备份</a>。</p>
-          <p>无法联网时，可以继续使用已保存的讲义。等网络恢复后，重新打开讲义即可再次检查。更新检查只读取课程网站的公开内容，不会把你的练习上传到 GitHub。</p>
-          <h3>也可以手动改名保留练习</h3>
+          <h2 id="lite-guide-use"><span>05</span> 自动检测讲义更新</h2>
+          <p>每次联网打开第 02 至 09 讲的「JupyterLite」或「幻灯片放映」时，系统都会自动检查这一讲的版本。有新版时，你可以选择打开哪一份。如果窗口列出多份讲义，先选要打开的那一讲。</p>
+          <p class="tip"><strong>自己写笔记、改代码或运行单元格，会弹出更新提示吗？</strong><br>对于有版本记录的讲义，只要老师没有更新这一讲，就不会弹窗。其他讲次的更新也不会影响这一讲。</p>
           <div class="pair">
-            <ol>
-              <li>先<a href="#backup-exercise">保存并下载备份</a>。点击讲义标签上的 × 关闭这份讲义，保留 JupyterLite 网页。</li>
-              <li>在左侧右键点击 <code>lecture-02.ipynb</code>，选择 <strong>Rename</strong>（重命名）。</li>
-              <li>把练习改名为 <code>lecture-02-notes.ipynb</code>，按回车。若已有同名文件，换一个新名字，保留 <code>.ipynb</code> 后缀。</li>
-              <li>从课程首页重新打开第 02 讲。旧练习里的笔记需要自己复制到新版。</li>
-            </ol>
-            <a class="screenshot" href="images/rename.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 右键菜单中的 Rename 用来给练习改名"><img src="images/rename.png" width="642" height="112" alt="右键菜单中的 Rename 用来给练习改名"></a>
+            <div>
+              <h3>继续使用本地副本</h3>
+              <p>接着做手上的练习，文件保持原样。下次重新打开这一讲时，如果版本仍然不同，还会提示你选择。</p>
+              <h3>打开最新版</h3>
+              <p>系统先备份并核对原文件，再用原文件名打开新版。你保存的笔记、代码和运行结果都留在备份里，不会自动合并到新版。</p>
+            </div>
+            <a class="screenshot" href="images/update-choice.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 第 02 讲的更新提示"><img src="images/update-choice.png" width="940" height="644" alt="第 02 讲有新版本。提示窗口显示备份文件名，以及「继续使用本地副本」和「打开最新版」两个按钮。"></a>
           </div>
-          <fieldset>
-            <legend>对照左侧文件列表</legend>
-            <input type="radio" name="stage" id="before">
-            <label for="before">改名前</label>
-            <input type="radio" name="stage" id="after" checked>
-            <label for="after">改名并重新打开后</label>
-            <figure class="pair before">
-              <figcaption>浏览器里只有 <code>lecture-02.ipynb</code>。如果保存过练习，这个文件里就是你上次保存的内容。</figcaption>
-              <a class="screenshot" href="images/single.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 改名前只有 lecture-02.ipynb"><img src="images/single.png" width="796" height="340" alt="改名前只有 lecture-02.ipynb"></a>
-            </figure>
-            <figure class="pair after">
-              <figcaption><strong>两份文件可以分别打开。</strong><br><code>lecture-02-notes.ipynb</code> 是改名保留的练习。双击它可以继续编辑。<br><code>lecture-02.ipynb</code> 是重新从课程网站打开的讲义。</figcaption>
-              <a class="screenshot" href="images/both.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 改名后列表里同时有 lecture-02-notes.ipynb 和 lecture-02.ipynb"><img src="images/both.png" width="796" height="388" alt="改名后列表里同时有 lecture-02-notes.ipynb 和 lecture-02.ipynb"></a>
-            </figure>
-          </fieldset>
+          <div class="pair">
+            <div>
+              <h3>打开新版后，原来的练习在哪里？</h3>
+              <p>点左侧文件列表上方的漏斗，输入 <code>lecture-02</code>。<code>lecture-02.ipynb</code> 是新版。双击带「本地副本」和日期时间的文件，就能继续做原来的练习，也可以把笔记复制到新版。</p>
+            </div>
+            <a class="screenshot" href="images/update-files.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 更新后找到原来的练习"><img src="images/update-files.png" width="1110" height="400" alt="筛选结果中有新版 lecture-02.ipynb 和保留练习的 lecture-02（本地副本 20261219-130515）.ipynb"></a>
+          </div>
+          <p>自动备份也只保存在当前浏览器。重要练习请再<a href="#backup-exercise">下载到电脑</a>。系统只检查课程讲义，不会上传你的练习，也不会更新作业或改名后的个人笔记。</p>
+          <details>
+            <summary>为什么提示「第 02 讲与网站版本不同」？</summary>
+            <p>一些早期保存的讲义没有版本记录。系统只能比较文字和代码，无法判断哪份更新。即使只是你改了笔记，也可能看到这个提示。只改变运行结果不会触发提示。拿不准时，可以先选「继续使用本地副本」，下载备份后再决定。</p>
+          </details>
+          <details>
+            <summary>没看到更新提示，或切换失败了怎么办？</summary>
+            <p>第一次打开或已经是最新版时，不会弹窗。断网时系统可能无法检查。请先保存练习，确认网络正常，再从<a href="../#course">课程首页</a>重新打开这一讲。</p>
+            <p>如果提示「未能完成切换」，先检查左侧文件列表，确认练习在哪个文件里并下载备份。根据提示检查浏览器存储空间，或保存并关闭重复打开的讲义，再试一次。无需删除原文件或清除浏览器数据。</p>
+          </details>
         </section>
 
         <section id="delete-old-notebook">
-          <h2><span>06</span> 删除不再需要的旧练习</h2>
-          <p>下面只删除上一节改名保存的练习，保留 <code>lecture-02.ipynb</code>。如果你只想看新版，按<a href="#notebook-updates">上面的步骤</a>操作即可，无需删除文件。</p>
+          <h2><span>06</span> 整理旧练习（可选）</h2>
+          <p><a href="#notebook-updates">更新讲义</a>无需删除任何文件。下面以手动改名的 <code>lecture-02-notes.ipynb</code> 为例。只在确定不再需要这份练习时，才按以下步骤删除。</p>
           <p class="warning"><strong>删除后不能撤销。</strong>先<a href="#backup-exercise">下载备份</a>，确认文件已保存在电脑上。请勿点击 <strong>Clear Browser Data</strong>，以免清掉其他练习。</p>
           <ol class="delete-steps">
             <li class="pair">
-              <div><h3>选中旧练习</h3><p>双击文件检查内容，保存并关闭它的标签页。回到左侧，只选中 <code>lecture-02-notes.ipynb</code>。蓝色表示选中，文件的排列顺序可能不同。</p></div>
+              <div><h3>选中旧练习</h3><p>双击文件检查内容，保存并关闭它的标签页。回到左侧，只选中 <code>lecture-02-notes.ipynb</code>。蓝色表示选中。按文件名核对，列表顺序可能和图中不同。</p></div>
               <a class="screenshot" href="images/selected.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 选中要删除的 lecture-02-notes.ipynb，保留 lecture-02.ipynb"><img src="images/selected.png" width="796" height="388" alt="选中要删除的 lecture-02-notes.ipynb，保留 lecture-02.ipynb"></a>
             </li>
             <li class="pair">
@@ -156,7 +186,7 @@
               <a class="screenshot" href="images/delete-confirm.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 确认窗口显示 lecture-02-notes.ipynb 和 Cancel、Delete 按钮"><img src="images/delete-confirm.png" width="948" height="300" alt="确认窗口显示 lecture-02-notes.ipynb 和 Cancel、Delete 按钮"></a>
             </li>
             <li class="pair">
-              <div><h3>检查保留下来的讲义</h3><p>图中只剩 <code>lecture-02.ipynb</code>。删除的是浏览器里的旧练习，下载到电脑的备份仍然保留。</p></div>
+              <div><h3>检查保留下来的讲义</h3><p>图中的筛选结果只剩 <code>lecture-02.ipynb</code>。删除的是浏览器里的旧练习，下载到电脑的备份仍然保留。</p></div>
               <a class="screenshot" href="images/remaining.png" target="_blank" rel="noopener" aria-label="查看大图（新标签页）· 删除旧练习后仍保留 lecture-02.ipynb"><img src="images/remaining.png" width="796" height="340" alt="删除旧练习后仍保留 lecture-02.ipynb"></a>
             </li>
           </ol>
