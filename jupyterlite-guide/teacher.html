@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>教师使用指南 · 计算机编程基础 · 101 怀柔示范班</title>
+  <link rel="stylesheet" href="../style.css?v=f9db27d55555">
+  <link rel="stylesheet" href="guide.css?v=c84497f47610">
+  <link rel="stylesheet" href="../lite/teacher-ui.css?v=1">
+  <script type="module" src="../lite/teacher-ui.js?v=c588fc574772"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../#course">← 返回课程首页</a>
+      <div data-teacher-menu><span class="term">101 怀柔示范班</span></div>
+    </div>
+  </header>
+  <main class="container">
+    <noscript><p>请启用 JavaScript，再登录教师账号。</p></noscript>
+    <div class="intro" data-teacher-login-hint hidden>
+      <h1>教师使用指南</h1>
+      <p>请点右上角的「教师登录」，用有本课程仓库写入权限的 GitHub 账号授权。登录成功后，本页会自动显示指南。</p>
+      <p>学生无需登录，直接查看<a href="./">JupyterLite 运行说明</a>即可。</p>
+    </div>
+    <template data-teacher-only>
+      <div>
+        <div class="guide-heading">
+          <div>
+            <h1>教师使用指南</h1>
+            <p>以第 02 讲为例，从修改 JupyterLite 讲义到确认学生能看到新版。</p>
+          </div>
+          <a class="button button-primary" href="../lite/lab/index.html?path=lecture-02.ipynb" target="_blank" rel="noopener">打开第 02 讲 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="guide-layout">
+          <nav aria-label="教师指南目录">
+            <a href="#login"><span>01</span> 教师登录</a>
+            <a href="#edit"><span>02</span> 修改讲义</a>
+            <a href="#save"><span>03</span> 保存与预览</a>
+            <a href="#publish"><span>04</span> 提交到 GitHub</a>
+            <a href="#website"><span>05</span> 网站更新</a>
+            <a href="#help"><span>06</span> 常见问题</a>
+          </nav>
+          <div class="guide-body">
+            <section id="login">
+              <h2><span>01</span> 登录教师账号</h2>
+              <div class="pair">
+                <ol>
+                  <li>在<a href="../#course">课程首页</a>或 JupyterLite 右上角点「教师登录」，允许浏览器打开弹窗。</li>
+                  <li>使用对课程仓库有写入权限的 GitHub 账号登录。首次使用时，确认授权 <strong>Middle101 Teacher</strong>。</li>
+                  <li>回到课程页面，确认右上角显示「教师模式」和自己的 GitHub 用户名。首页的「JupyterLite 运行说明」右侧会出现本指南入口。</li>
+                </ol>
+                <div>
+                  <h3>登录前</h3>
+                  <a class="screenshot" href="images/teacher-login.png" target="_blank" rel="noopener"><img src="images/teacher-login.png" width="900" height="146" alt="登录前，课程首页右上角显示教师登录按钮。"></a>
+                  <h3>登录后（示例账号 Demo）</h3>
+                  <a class="screenshot" href="images/teacher-account.png" target="_blank" rel="noopener"><img src="images/teacher-account.png" width="900" height="146" alt="登录后，右上角显示教师模式、用户名 Demo 和退出按钮。"></a>
+                </div>
+              </div>
+              <p class="tip">登录最长有效 8 小时。换电脑或换浏览器时请重新登录。用完共用电脑后，点右上角「退出」，确认恢复为「教师登录」，再退出 GitHub 账号。</p>
+            </section>
+
+            <section id="edit">
+              <h2><span>02</span> 在 JupyterLite 修改讲义</h2>
+              <ol>
+                <li><strong>打开原文件。</strong>在<a href="../#lecture-02">课程首页的第 02 讲</a>点「JupyterLite」，确认当前标签是 <code>lecture-02.ipynb</code>。第 02 至 09 讲都可以这样更新。</li>
+                <li><strong>先核对版本。</strong>如果提示有新版，建议选「打开最新版」。系统会先备份原文件，核对无误后再切换到新版。原有批注保留在左侧带「本地副本」和时间的文件里，请把需要的修改复制到新版。</li>
+                <li><strong>编辑并运行。</strong>双击文字单元格修改 Markdown，点代码单元格修改 Python。按 <kbd>Shift</kbd> + <kbd>Enter</kbd> 显示排版或运行代码。改动变量或函数后，按顺序重新运行依赖它们的代码。</li>
+                <li><strong>检查展示效果。</strong>核对目录跳转、配图和运行结果。修改标题时保留原有的跳转标记。需要调整幻灯片时，留意单元格的分页设置。</li>
+              </ol>
+              <p class="warning">请保留讲义原文件名。提交改名后的文件不会替换课程里原来的讲义。换电脑前请先<a href="./#backup-exercise" target="_blank" rel="noopener">下载备份</a>，浏览器里的草稿不会自动同步。</p>
+            </section>
+
+            <section id="save">
+              <h2><span>03</span> 保存草稿，或打开提交预览</h2>
+              <dl class="kernel-choices">
+                <div>
+                  <dt>只保存到当前浏览器</dt>
+                  <dd>点工具栏的保存图标，或选 <strong>File → Save Notebook</strong>。自动保存也只保存在当前浏览器，学生看不到这些修改。</dd>
+                </div>
+                <div>
+                  <dt>准备发布给学生</dt>
+                  <dd>确认处于教师模式，点一下要发布的讲义，在 Mac 上按 <kbd>⌘</kbd> + <kbd>S</kbd>，在 Windows 或 Linux 上按 <kbd>Ctrl</kbd> + <kbd>S</kbd>。系统先保存到浏览器，再打开「保存到 GitHub」窗口。</dd>
+                </div>
+              </dl>
+              <p>打开预览后仍可取消。点「仅本地保存」就能返回讲义继续编辑。若打开预览后又改了内容，请先关闭预览，再按一次快捷键，核对最新内容。</p>
+            </section>
+
+            <section id="publish">
+              <h2><span>04</span> 核对并提交到 GitHub</h2>
+              <p>在「保存到 GitHub」窗口确认仓库为 <strong>QiuzhenPython / middle101-26fall</strong>，分支为 <code>main</code>。截图可点击放大。</p>
+              <div class="pair">
+                <ol>
+                  <li>检查文件路径。第 02 讲应为 <code>source/lecture-02.ipynb</code>。</li>
+                  <li>展开「预览源代码和文字」，核对这次改动。预览会显示输出数量，输出的具体内容请在讲义中检查。</li>
+                  <li>填写简短的提交说明，例如「补充第 02 讲的变量命名示例」。</li>
+                  <li>点一次「提交到 GitHub」，保留窗口，等待提交结果。只有这一步才会写入 <code>main</code>。</li>
+                </ol>
+                <a class="screenshot" href="images/teacher-submit.png" target="_blank" rel="noopener"><img src="images/teacher-submit.png" width="1220" height="946" alt="保存到 GitHub 的示例窗口。核对 main 分支和 source/lecture-02.ipynb，填写提交说明，再点右下角的提交到 GitHub。"></a>
+              </div>
+              <p class="warning"><strong>讲义、附件和单元格输出都会公开。</strong>提交前请移除学生信息、密钥和尚未打算公布的参考答案。若需要修改，先点「仅本地保存」。</p>
+              <details>
+                <summary>按钮显示「请先勾选确认」，如何处理？</summary>
+                <p>早期的浏览器副本可能没有版本记录。点「对照 GitHub 原稿」，检查其他人最近修改过的内容。确认没有漏掉改动后，勾选「我已核对原稿，确认可以更新」，按钮就会变为「提交到 GitHub」。如果拿不准，先下载备份，再把修改合并到最新版。</p>
+              </details>
+            </section>
+
+            <section id="website">
+              <h2><span>05</span> 确认课程网站已更新</h2>
+              <div class="pair">
+                <div>
+                  <h3>先确认 GitHub 收到提交</h3>
+                  <p>看到「已提交到 main。课程网站正在重新部署。」后，点「查看此次提交」，核对文件和提交说明。此时网站可能仍显示旧版。</p>
+                  <h3>再确认网站发布成功</h3>
+                  <p>网站会自动重新生成，无需手动上传。打开<a href="https://github.com/QiuzhenPython/middle101-26fall/actions/workflows/pages.yml" target="_blank" rel="noopener">GitHub Actions 发布记录</a>，按提交说明找到本次运行，等 <strong>build</strong> 和 <strong>deploy</strong> 都显示绿色对勾后，再检查网页。</p>
+                </div>
+                <a class="screenshot" href="images/teacher-saved.png" target="_blank" rel="noopener"><img src="images/teacher-saved.png" width="1220" height="658" alt="提交成功后的示例窗口，显示已提交到 main、网站正在重新部署和查看此次提交链接。"></a>
+              </div>
+              <h3>最后从学生看到的页面检查</h3>
+              <p>回到课程首页刷新页面。以第 02 讲为例，先在<a href="../lecture-02/" target="_blank" rel="noopener">阅读讲义</a>中找到刚修改的内容，再检查<a href="../lite/lab/index.html?path=lecture-02.ipynb" target="_blank" rel="noopener">JupyterLite</a> 和<a href="../lite/lab/index.html?path=lecture-02.ipynb&amp;presentation=1" target="_blank" rel="noopener">幻灯片放映</a>。用新的无痕窗口打开，可以避开当前浏览器里已有的草稿。</p>
+              <p class="tip"><strong>学生原来的练习会保留。</strong>学生下次联网打开这份讲义时，如果版本不同，可选择「打开最新版」或「继续使用本地副本」。选择新版会先备份原练习。详见<a href="./#notebook-updates" target="_blank" rel="noopener">学生端的讲义更新说明</a>。</p>
+            </section>
+
+            <section id="help">
+              <h2><span>06</span> 常见问题</h2>
+              <details>
+                <summary>已登录 GitHub，按保存快捷键却没有弹窗？</summary>
+                <p>先看课程页面右上角。若仍显示「教师登录」，请点它完成课程授权。若已显示「教师模式」，允许课程网站打开弹窗，关闭讲义更新提示，点一下正在编辑的讲义，再按快捷键。点工具栏保存图标只会保存到本地。</p>
+              </details>
+              <details>
+                <summary>提示 main 上的版本已改变，怎么办？</summary>
+                <p>先保存并下载自己的草稿。对照 GitHub 原稿，等最新一次网站发布成功，再从课程首页重新打开这一讲，选择「打开最新版」。把自己的改动逐项复制过去，检查后重新提交。</p>
+              </details>
+              <details>
+                <summary>提交时网络中断，怎么确认是否成功？</summary>
+                <p>先看<a href="https://github.com/QiuzhenPython/middle101-26fall/commits/main/" target="_blank" rel="noopener">main 提交记录</a>，按时间、说明和文件名核对。已有对应提交时，直接<a href="#website">检查网站发布状态</a>。确认没有提交后，再检查网络和登录状态，重新打开提交窗口。</p>
+              </details>
+              <details>
+                <summary>GitHub 已经有新内容，网站仍是旧版？</summary>
+                <p>如果发布还在运行，请等它完成。若出现红色叉号，打开失败的步骤查看报错，记下提交链接和失败步骤。修正讲义中的问题后再提交，或将报错交给网站维护人员。发布成功后，可在新窗口中刷新「阅读讲义」核对。</p>
+              </details>
+            </section>
+          </div>
+        </div>
+      </div>
+    </template>
+  </main>
+</body>
+</html>

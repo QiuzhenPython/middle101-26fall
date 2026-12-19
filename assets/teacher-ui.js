@@ -74,10 +74,20 @@ export function openPublisher(makeDraft, committed) {
 const bar = document.createElement('span');
 bar.className = 'm101-account';
 bar.lang = 'zh-CN';
+// The homepage link and guide use the same display state as the account bar.
+// A template keeps their links out of the page until teacher mode is active.
+const teacherSlots = Array.from(document.querySelectorAll('template[data-teacher-only]'),
+  slot => [slot, slot.content.firstElementChild]);
+const loginHint = document.querySelector('[data-teacher-login-hint]');
 let expiry;
 function render() {
   clearTimeout(expiry);
   const user = teacher();
+  for (const [slot, view] of teacherSlots) {
+    if (user && !view.isConnected) slot.after(view);
+    if (!user && view.isConnected) slot.content.append(view);
+  }
+  if (loginHint) loginHint.hidden = !!user;
   bar.replaceChildren();
   if (user) {
     const label = document.createElement('span');
