@@ -13,6 +13,7 @@ cp -R coursework _build/html/
 python scripts/prepare_coursework.py
 jupyter lite build --contents _build/lite-content --output-dir _build/html/lite
 python scripts/configure_lite_kernel.py
+python scripts/install_github_save.py
 
 # Publish the static course homepage, guide, and Lecture 01 files.
 cp index.html style.css .nojekyll _build/html/
