@@ -1,40 +1,6 @@
-#course-save {
-  width: min(480px, calc(100vw - 32px));
-  max-height: calc(100dvh - 40px);
-  box-sizing: border-box;
-  margin: auto;
-  padding: 24px;
-  color: #213244;
-  background: #fff;
-  border: 1px solid #d5dee6;
-  border-radius: 12px;
-  box-shadow: 0 12px 56px #07172b38;
-  font: 14px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  text-align: left;
-  overflow-wrap: anywhere;
+#m101-notice {
+  position:fixed; right:18px; bottom:40px; z-index:10001; max-width:min(420px,85vw);
+  border-radius:7px; padding:11px 16px; background:#103c35; color:white;
+  box-shadow:0 5px 18px #122e2530;
+  font:14px/1.6 -apple-system,"PingFang SC",system-ui,sans-serif;
 }
-#course-save::backdrop { background: #0d1b2c66; }
-#course-save [hidden] { display: none; }
-#course-save h2 { font-size: 21px; font-weight: 650; margin: 0; }
-#course-save code { color: #145781; background: #eaf3fa; padding: 3px 7px; font-size: 15px; border-radius: 5px; }
-#course-save p { margin: 10px 0; }
-#course-save .cs-status { color: #12664f; }
-#course-save .cs-warning { color: #8d4209; }
-#course-save section { background: #f4f7f9; padding: 12px 14px; border-radius: 6px; margin: 15px 0; }
-#course-save section div { font-size: 12px; color: #52647a; }
-#course-save strong { font: 600 14px/1.7 ui-monospace, monospace; }
-#course-save footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-#course-save button, #course-save a {
-  font: inherit;
-  border-radius: 6px;
-  padding: 7px 12px;
-  background: #fff;
-  border: 1px solid #c5cfda;
-  cursor: pointer;
-  color: #193452;
-  text-decoration: none;
-}
-#course-save button { margin-right: auto; }
-#course-save .cs-github { background: #15537e; color: #fff; border-color: #15537e; }
-#course-save :is(button,a):hover { filter: brightness(.94); }
-#course-save :focus-visible { outline: 2px solid #2675b7; outline-offset: 2px; }

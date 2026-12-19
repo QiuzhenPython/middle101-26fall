@@ -2,7 +2,9 @@
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
+from shutil import copyfile
 
 from prepare_notebook import IMAGE_TYPES, ROOT
 
@@ -39,6 +41,18 @@ def published_files():
     return {"targets": targets, "images": images}
 
 
+def stamp():
+    # The browser saves this alongside the student's edits. Never infer that
+    # a stored copy is current simply because a newer page was deployed.
+    for path, entry in published_files()["targets"].items():
+        if not path.endswith(".ipynb"):
+            continue
+        staged = ROOT / "_build/lite-content" / path
+        data = json.loads(staged.read_text(encoding="utf-8"))
+        data["metadata"]["middle101_revision"] = {"path": entry["path"], "sha": entry["sha"]}
+        staged.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     # The app exposes the active document, including unsaved editor changes.
     config_file = LITE / "jupyter-lite.json"
@@ -47,6 +61,8 @@ def main():
     config_file.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
     assets = ROOT / "assets"
+    for name in ("teacher-ui.js", "teacher-ui.css"):
+        copyfile(assets / name, LITE / name)
     data = json.dumps(published_files(), ensure_ascii=False, separators=(",", ":"))
     script = "const course = " + data + ";\n" + (assets / "github-save.js").read_text(encoding="utf-8")
     style = (assets / "github-save.css").read_text(encoding="utf-8")
@@ -60,6 +76,7 @@ def main():
             continue  # The root and compatibility redirects only navigate to an app.
         html = re.sub(r"<!-- course-save:start -->.*?<!-- course-save:end -->\n?", "", html, flags=re.S)
         tags = ('<!-- course-save:start -->\n'
+                '<link rel="stylesheet" href="../teacher-ui.css?v=1">\n'
                 f'<link rel="stylesheet" href="../github-save.css?v={version}">\n'
                 f'<script type="module" src="../github-save.js?v={version}"></script>\n'
                 '<!-- course-save:end -->\n')
@@ -73,4 +90,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    stamp() if "--stamp" in sys.argv else main()

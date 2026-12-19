@@ -11,10 +11,11 @@ jupyter book build --html
 python scripts/localize_book_styles.py
 cp -R coursework _build/html/
 python scripts/prepare_coursework.py
+python scripts/install_github_save.py --stamp
 jupyter lite build --contents _build/lite-content --output-dir _build/html/lite
 python scripts/configure_lite_kernel.py
 python scripts/install_github_save.py
 
 # Publish the static course homepage, guide, and Lecture 01 files.
-cp index.html style.css .nojekyll _build/html/
+cp index.html teacher-login.html style.css .nojekyll _build/html/
 cp -R jupyterlite-guide lectures _build/html/
