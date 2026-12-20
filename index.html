@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#f8f6ef">
   <title>计算机编程基础 · 101 怀柔示范班</title>
   <link rel="stylesheet" href="style.css?v=f9db27d55555">
-  <link rel="stylesheet" href="lite/teacher-ui.css?v=1">
-  <script type="module" src="lite/teacher-ui.js?v=c588fc574772"></script>
+  <link rel="stylesheet" href="lite/teacher-ui.css?v=81cdb9d924ee">
+  <script type="module" src="lite/teacher-ui.js?v=40d0b1f2f57d"></script>
 </head>
 <body>
   <a class="skip-link" href="#course">跳到课程内容</a>
 
-  <header class="site-header">
+  <header class="site-header home-header">
     <div class="container header-inner">
       <a class="brand" href="./">101 怀柔示范班</a>
       <div data-teacher-menu><span class="term">2026 年秋季学期</span></div>
@@ -23,7 +23,24 @@
   <main class="container" id="course">
     <section class="intro" aria-labelledby="course-title">
       <h1 id="course-title">计算机编程基础</h1>
-      <p>授课教师　谢海华</p>
+      <div class="teacher-line">
+        <span>授课教师　</span>
+        <div class="course-author" data-teacher-byline>
+          <button class="author-name" type="button" aria-label="谢海华，教师登录" disabled>
+            <span>谢海华</span>
+          </button>
+          <div class="author-menu" id="teacher-account" role="group" aria-label="教师账号" hidden>
+            <div class="author-details">
+              <div>教师模式</div>
+              <div>GitHub · <strong data-teacher-user></strong></div>
+            </div>
+            <button type="button" class="author-logout">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></svg>
+              退出教师模式
+            </button>
+          </div>
+        </div>
+      </div>
       <nav class="lecture-nav" aria-label="课程讲次">
         <a href="#lecture-01">第 01 讲</a>
         <a href="#lecture-02">第 02 讲</a>

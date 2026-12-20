@@ -19,3 +19,66 @@
   .m101-account {font-size:12px;gap:4px;padding-inline:3px}
   .m101-account button {padding-inline:5px}
 }
+
+/* Course homepage byline: teacher name opens login or the account menu. */
+/* Keep the homepage header the same height after moving login to the byline. */
+.home-header .header-inner {min-height:72.84375px}
+@media(max-width:600px){.home-header .header-inner {min-height:71.390625px}}
+.teacher-line {
+  display:flex; align-items:center; margin:.65rem 0 0; color:var(--muted);
+}
+.course-author {position:relative; z-index:2; min-width:0}
+.course-author .author-name {
+  position:relative; display:inline-flex; align-items:center;
+  margin:calc(-.3rem) 0 calc(-.3rem) -.56rem;
+  padding:.3rem .56rem;
+  border:0; border-radius:.34rem; background-color:transparent; color:inherit;
+  font:inherit; white-space:nowrap; cursor:pointer;
+}
+.course-author .author-name:disabled {cursor:default; opacity:1}
+.author-name:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+/* Reserve the arrow's space so the byline stays put when the session changes. */
+.author-name::after {
+  content:""; width:.4rem; height:.4rem; margin:-.2rem .06rem 0 .45rem;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg); visibility:hidden;
+}
+.author-name[aria-expanded] {background-color:#e3ece5}
+.author-name[aria-expanded]::after {visibility:visible}
+.author-name[aria-expanded="true"]::after {transform:translateY(.2rem) rotate(225deg)}
+.author-name[aria-expanded]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background-color:#d6e5da;
+}
+.author-name:enabled:not([aria-expanded]):is(:hover, :focus-visible) span {
+  text-decoration:underline var(--accent); text-underline-offset:.28em;
+}
+.author-name:enabled:not([aria-expanded]):is(:hover, :focus-visible)::before {
+  content:"教师登录";
+  position:absolute; bottom:calc(100% + .35rem); left:0; z-index:2;
+  padding:.18rem .55rem;
+  border:1px solid var(--border); border-radius:.3rem;
+  background:var(--panel); color:var(--ink);
+  box-shadow:0 .25rem .7rem rgba(9, 43, 41, .12);
+  font-size:.8rem; font-weight:500; line-height:1.65; white-space:nowrap;
+}
+.author-menu {
+  position:absolute; top:calc(100% + .7rem); left:-.56rem; z-index:10;
+  width:min(14rem, calc(100vw - 2rem)); padding:.35rem;
+  border-radius:.58rem; background:var(--panel); color:var(--ink);
+  box-shadow:0 .65rem 1.8rem rgba(9, 43, 41, .16), 0 0 0 1px var(--border);
+  font-size:.875rem; line-height:1.5;
+}
+.author-details {
+  margin:0 .32rem .27rem; padding:.5rem .32rem .7rem;
+  border-bottom:1px solid var(--border); overflow-wrap:anywhere;
+}
+.author-details > :first-child {margin-bottom:.22rem; color:var(--muted); font-size:.79rem}
+.author-details strong {font-weight:650}
+.author-logout {
+  display:flex; align-items:center; gap:.5rem; width:100%; padding:.55rem .65rem;
+  border:0; border-radius:.34rem; background:transparent; color:inherit;
+  font:inherit; text-align:left; cursor:pointer;
+}
+.author-logout:hover, .author-logout:focus-visible {background:#edf5ef}
+.author-logout:focus-visible {outline:2px solid var(--accent); outline-offset:1px}
+.author-logout svg {flex:0 0 auto}

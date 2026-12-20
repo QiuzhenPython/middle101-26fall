@@ -92,7 +92,7 @@ def main():
             continue  # The root and compatibility redirects only navigate to an app.
         html = re.sub(r"<!-- course-save:start -->.*?<!-- course-save:end -->\n?", "", html, flags=re.S)
         tags = ('<!-- course-save:start -->\n'
-                '<link rel="stylesheet" href="../teacher-ui.css?v=1">\n'
+                '<link rel="stylesheet" href="../teacher-ui.css?v=81cdb9d924ee">\n'
                 f'<link rel="stylesheet" href="../github-save.css?v={version}">\n'
                 f'<script type="module" src="../github-save.js?v={version}"></script>\n'
                 '<!-- course-save:end -->\n')

@@ -8,8 +8,8 @@
   <title>教师使用指南 · 计算机编程基础 · 101 怀柔示范班</title>
   <link rel="stylesheet" href="../style.css?v=f9db27d55555">
   <link rel="stylesheet" href="guide.css?v=c84497f47610">
-  <link rel="stylesheet" href="../lite/teacher-ui.css?v=1">
-  <script type="module" src="../lite/teacher-ui.js?v=c588fc574772"></script>
+  <link rel="stylesheet" href="../lite/teacher-ui.css?v=81cdb9d924ee">
+  <script type="module" src="../lite/teacher-ui.js?v=40d0b1f2f57d"></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +22,7 @@
     <noscript><p>请启用 JavaScript，再登录教师账号。</p></noscript>
     <div class="intro" data-teacher-login-hint hidden>
       <h1>教师使用指南</h1>
-      <p>请点右上角的「教师登录」，用有本课程仓库写入权限的 GitHub 账号授权。登录成功后，本页会自动显示指南。</p>
+      <p>请点本页右上角的「教师登录」，用有本课程仓库写入权限的 GitHub 账号授权。登录成功后，本页会自动显示指南。</p>
       <p>学生无需登录，直接查看<a href="./">JupyterLite 运行说明</a>即可。</p>
     </div>
     <template data-teacher-only>
@@ -48,18 +48,18 @@
               <h2><span>01</span> 登录教师账号</h2>
               <div class="pair">
                 <ol>
-                  <li>在<a href="../#course">课程首页</a>或 JupyterLite 右上角点「教师登录」，允许浏览器打开弹窗。</li>
+                  <li>在<a href="../#course">课程首页</a>点击授课教师姓名「谢海华」（鼠标悬停会显示「教师登录」），或在 JupyterLite 右上角点「教师登录」，允许浏览器打开弹窗。</li>
                   <li>使用对课程仓库有写入权限的 GitHub 账号登录。首次使用时，确认授权 <strong>Middle101 Teacher</strong>。</li>
-                  <li>回到课程页面，确认右上角显示「教师模式」和自己的 GitHub 用户名。首页的「JupyterLite 运行说明」右侧会出现本指南入口。</li>
+                  <li>回到课程页面，确认教师姓名区域显示浅色背景和下拉箭头。在 JupyterLite 或本指南右上角会显示「教师模式」和 GitHub 用户名，首页的「JupyterLite 运行说明」右侧会出现本指南入口。</li>
                 </ol>
                 <div>
-                  <h3>登录前</h3>
-                  <a class="screenshot" href="images/teacher-login.png" target="_blank" rel="noopener"><img src="images/teacher-login.png" width="900" height="146" alt="登录前，课程首页右上角显示教师登录按钮。"></a>
-                  <h3>登录后（示例账号 Demo）</h3>
-                  <a class="screenshot" href="images/teacher-account.png" target="_blank" rel="noopener"><img src="images/teacher-account.png" width="900" height="146" alt="登录后，右上角显示教师模式、用户名 Demo 和退出按钮。"></a>
+                  <h3>右上角登录前（JupyterLite 或本指南）</h3>
+                  <a class="screenshot" href="images/teacher-login.png" target="_blank" rel="noopener"><img src="images/teacher-login.png" width="900" height="146" alt="登录前，JupyterLite 或教师指南右上角显示教师登录按钮。"></a>
+                  <h3>右上角登录后（示例账号 Demo）</h3>
+                  <a class="screenshot" href="images/teacher-account.png" target="_blank" rel="noopener"><img src="images/teacher-account.png" width="900" height="146" alt="登录后，JupyterLite 或教师指南右上角显示教师模式、用户名 Demo 和退出按钮。"></a>
                 </div>
               </div>
-              <p class="tip">登录最长有效 8 小时。换电脑或换浏览器时请重新登录。用完共用电脑后，点右上角「退出」，确认恢复为「教师登录」，再退出 GitHub 账号。</p>
+              <p class="tip">登录最长有效 8 小时。换电脑或换浏览器时请重新登录。用完共用电脑后，在课程首页点击教师姓名并选择「退出教师模式」（在 JupyterLite 或本指南点右上角「退出」），确认首页姓名区域恢复无背景或右上角恢复「教师登录」，再退出 GitHub 账号。</p>
             </section>
 
             <section id="edit">
@@ -127,7 +127,7 @@
               <h2><span>06</span> 常见问题</h2>
               <details>
                 <summary>已登录 GitHub，按保存快捷键却没有弹窗？</summary>
-                <p>先看课程页面右上角。若仍显示「教师登录」，请点它完成课程授权。若已显示「教师模式」，允许课程网站打开弹窗，关闭讲义更新提示，点一下正在编辑的讲义，再按快捷键。点工具栏保存图标只会保存到本地。</p>
+                <p>先看课程页面的登录状态：在课程首页看教师姓名是否显示浅色背景，在 JupyterLite 或本指南看右上角是否显示「教师模式」。若尚未登录，按<a href="#login">教师登录</a>的步骤完成授权。若已显示「教师模式」，允许课程网站打开弹窗，关闭讲义更新提示，点一下正在编辑的讲义，再按快捷键。点工具栏保存图标只会保存到本地。</p>
               </details>
               <details>
                 <summary>提示 main 上的版本已改变，怎么办？</summary>
