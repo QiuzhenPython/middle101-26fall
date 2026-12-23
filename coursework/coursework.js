@@ -20,6 +20,17 @@ function button(label, href, primary = false) {
   return link;
 }
 
+function disabledButton(label) {
+  const control = document.createElement("button");
+  control.type = "button";
+  control.className = "button button-primary button-disabled";
+  control.textContent = label;
+  control.disabled = true;
+  control.setAttribute("aria-disabled", "true");
+  control.title = "该作业已过期，收件箱入口已关闭";
+  return control;
+}
+
 function releaseCard(entry) {
   const article = document.createElement("article");
   article.className = "coursework-item";
@@ -83,7 +94,9 @@ function showUploads(list, catalog) {
   list.replaceChildren(...entries.map((entry) => {
     const card = releaseCard(entry);
     card.id = entry.id;
-    actionsFor(card).append(button("打开坚果云收件箱", entry.uploadUrl, true));
+    actionsFor(card).append(entry.expired
+      ? disabledButton("打开坚果云收件箱")
+      : button("打开坚果云收件箱", entry.uploadUrl, true));
     return card;
   }));
 

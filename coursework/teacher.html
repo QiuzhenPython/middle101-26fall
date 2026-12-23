@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f6ef">
   <title>教师操作说明 · 作业与考试</title>
   <link rel="stylesheet" href="../style.css?v=b9d5031dda9f">
-  <link rel="stylesheet" href="coursework.css">
+  <link rel="stylesheet" href="coursework.css?v=98a9700aa9ac">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到教师操作说明</a>
@@ -41,6 +41,7 @@
       <ul>
         <li>发布课程 Notebook 时，把文件放在 <code>source/coursework/</code>，在目录中填写 <code>notebook</code> 文件名。构建时会生成下载和在线打开两个入口。</li>
         <li>已经有可公开的题目链接时，可填写 <code>downloadUrl</code>。每项填写自己的 <code>uploadUrl</code>，或者在顶层配置统一的文件收集链接。</li>
+        <li>作业截止后，在对应条目添加 <code>"expired": true</code>，上传页会把该作业的「打开坚果云收件箱」显示为灰色禁用状态；重新开放时改为 <code>false</code> 或删除该字段。</li>
         <li>考试题目请在允许公开的时间发布。需要限定访问的材料可通过班级渠道发放，公开页面只放面向学生的说明。</li>
       </ul>
     </section>

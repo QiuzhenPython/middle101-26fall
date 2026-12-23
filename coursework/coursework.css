@@ -82,3 +82,12 @@
 .coursework code {
   overflow-wrap: anywhere;
 }
+
+.button.button-disabled,
+.button.button-disabled:hover {
+  color: #62706a;
+  background: #e6e9e5;
+  border-color: #c3ccc6;
+  font-family: inherit;
+  cursor: not-allowed;
+}

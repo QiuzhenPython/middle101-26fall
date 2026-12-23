@@ -13,7 +13,7 @@ STATIC_DESTINATION = ROOT / "_build" / "html" / "coursework" / "materials"
 LITE_DESTINATION = ROOT / "_build" / "lite-content" / "coursework"
 ENTRY_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 NOTEBOOK_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.ipynb")
-ENTRY_KEYS = {"id", "title", "description", "notebook", "downloadUrl", "uploadUrl"}
+ENTRY_KEYS = {"id", "title", "description", "notebook", "downloadUrl", "uploadUrl", "expired"}
 
 
 def fail(message):
@@ -59,6 +59,8 @@ def published_notebooks(catalog):
                 fail(f"{label}.description must be text.")
             if "notebook" in entry and "downloadUrl" in entry:
                 fail(f"{label} may provide notebook or downloadUrl.")
+            if "expired" in entry and not isinstance(entry["expired"], bool):
+                fail(f"{label}.expired must be true or false.")
             if "uploadUrl" in entry:
                 validate_url(entry["uploadUrl"], f"{label}.uploadUrl", nutstore=True)
             if "downloadUrl" in entry:
