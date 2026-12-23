@@ -8,13 +8,6 @@
       "notebook": "homework-09.ipynb",
       "expired": true,
       "uploadUrl": "https://send2me.cn/SPWmtxIS/RMSetTKb5VWeNA"
-    },
-    {
-      "id": "hw-10",
-      "title": "第 10 讲课后作业 · 异常处理",
-      "description": "共 4 题。请在题目下方的代码单元格中作答，按样例逐一测试；遇到异常时，写明要捕获的类型。本讲沿用原坚果云收件箱，请提交完成的 .ipynb 文件。",
-      "notebook": "homework-10.ipynb",
-      "uploadUrl": "https://send2me.cn/SPWmtxIS/RMSetTKb5VWeNA"
     }
   ],
   "exams": []
