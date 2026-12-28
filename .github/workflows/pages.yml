@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Rebuild Pages even if there are no new publications
+        type: boolean
+        default: true
+  schedule:
+    - cron: '12,27,42,57 * * * *'
 
 permissions:
   contents: read
@@ -15,10 +22,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sync:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main' && github.repository == 'QiuzhenPython/middle101-26fall'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.publications.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Compare authorized teaching files and stage safe updates
+        id: publications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_publications.py
+      - name: Record publication revisions on this repository only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --stat
+          git commit -m 'Synchronize teacher publication revisions'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+
   build:
+    needs: sync
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (needs.sync.result == 'success' &&
+      (needs.sync.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.rebuild))))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -27,6 +72,11 @@ jobs:
           python-version: '3.13'
       - uses: actions/configure-pages@v5
         id: pages
+      - name: Check teacher publishing
+        run: |
+          node --test teacher/worker.test.mjs
+          python -m unittest discover -s scripts -p 'test_*.py'
+          node --test tests/lecture-updates.test.mjs
       - name: Install build tools
         run: |
           python -m pip install -r requirements.txt
@@ -44,6 +94,7 @@ jobs:
 
   deploy:
     needs: build
+    if: always() && !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
